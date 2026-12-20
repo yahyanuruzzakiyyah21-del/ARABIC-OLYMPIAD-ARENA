@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARABIC OLYMPIAD ARENA (Paket 1–5)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans (UI LTR), Amiri & Cairo (Arabic RTL) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            arabic: ['"Amiri"', '"Cairo"', 'serif'],
+            arabicUi: ['"Cairo"', '"Amiri"', 'sans-serif'],
+          },
+          colors: {
+            baby: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #f0f9ff;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Generous line height so Arabic diacritics (harakat) never overlap */
+    .arabic-passage {
+      font-family: 'Amiri', 'Cairo', serif;
+      direction: rtl;
+      text-align: right;
+      line-height: 2.35;
+    }
+
+    .arabic-q {
+      font-family: 'Amiri', 'Cairo', serif;
+      direction: rtl;
+      text-align: right;
+      line-height: 2.2;
+    }
+
+    .arabic-opt {
+      font-family: 'Cairo', 'Amiri', sans-serif;
+      direction: rtl;
+      text-align: right;
+      line-height: 1.9;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #e0f2fe; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: #7dd3fc; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+
+    /* Print / PDF Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11px;
+      }
+      .no-print { display: none !important; }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-b from-baby-50 via-white to-baby-100/70">
+
+  <!-- ===================== SCREEN 1: HOME & REGISTRATION ===================== -->
+  <div id="start-screen" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-4xl bg-white rounded-3xl shadow-xl shadow-baby-200/70 border border-baby-200 overflow-hidden fade-in">
+      <!-- Header Banner -->
+      <div class="bg-gradient-to-r from-baby-700 via-baby-600 to-baby-500 px-6 sm:px-8 py-7 text-white relative overflow-hidden">
+        <div class="absolute -right-10 -top-12 w-44 h-44 rounded-full bg-white/15 blur-xl"></div>
+        <div class="absolute left-10 -bottom-12 w-36 h-36 rounded-full bg-white/10 blur-lg"></div>
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-white/20 backdrop-blur px-3 py-1 rounded-full mb-2.5">
+              <span>🏆</span> Secondary School Arabic Olympiad
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              ARABIC OLYMPIAD ARENA
+            </h1>
+            <p class="text-baby-100 text-sm sm:text-base font-medium mt-1">
+              Olimpiade Bahasa Arab Tingkat Menengah (HOTS)
+            </p>
+          </div>
+          <div class="bg-white/15 backdrop-blur border border-white/25 rounded-2xl px-4 py-3 text-center shrink-0">
+            <div class="text-xs text-baby-100 font-semibold">Standar KKM</div>
+            <div class="text-2xl font-extrabold leading-tight mt-0.5">80 / 100</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registration Form & Package Selector -->
+      <form id="start-form" class="p-6 sm:p-8 space-y-6">
+        <!-- Student Info -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="student-name" class="block text-sm font-bold text-slate-800 mb-1.5">
+              Nama Lengkap <span class="text-rose-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="student-name"
+              required
+              placeholder="Contoh: Ahmad Fauzan"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-baby-600 focus:ring-4 focus:ring-baby-100 outline-none transition text-slate-900 bg-white"
+            />
+          </div>
+          <div>
+            <label for="student-class" class="block text-sm font-bold text-slate-800 mb-1.5">
+              Kelas / Sekolah <span class="text-rose-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="student-class"
+              required
+              placeholder="Contoh: Kelas 8A / MTs Negeri 1"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-baby-600 focus:ring-4 focus:ring-baby-100 outline-none transition text-slate-900 bg-white"
+            />
+          </div>
+        </div>
+
+        <!-- Package Selector -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-sm font-bold text-slate-800">Pilih Paket Soal (25 soal • 50 menit per paket):</label>
+            <span class="text-xs font-semibold text-baby-700 bg-baby-100 px-2.5 py-0.5 rounded-full">5 Paket • Total 125 Soal</span>
+          </div>
+          <div id="package-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+        </div>
+
+        <!-- Shuffle Toggles -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-baby-300 hover:bg-baby-50/60 cursor-pointer transition">
+            <input type="checkbox" id="shuffle-questions" class="mt-0.5 w-4 h-4 accent-baby-600 rounded" />
+            <div class="text-xs sm:text-sm">
+              <div class="font-bold text-slate-800">Acak Urutan Soal</div>
+              <div class="text-slate-500 text-xs">Nonaktifkan agar teks dialog tetap berkelompok</div>
+            </div>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:border-baby-300 hover:bg-baby-50/60 cursor-pointer transition">
+            <input type="checkbox" id="shuffle-options" class="mt-0.5 w-4 h-4 accent-baby-600 rounded" />
+            <div class="text-xs sm:text-sm">
+              <div class="font-bold text-slate-800">Acak Pilihan Jawaban</div>
+              <div class="text-slate-500 text-xs">Mengacak urutan opsi (أ, ب, ج, د) di setiap soal</div>
+            </div>
+          </label>
+        </div>
+
+        <!-- Instructions -->
+        <div class="bg-baby-50 border border-baby-200 rounded-2xl p-4 text-xs sm:text-sm text-baby-900 flex flex-wrap items-center justify-between gap-2">
+          <span>💡 Setiap jawaban benar bernilai <strong>4 poin</strong> (skor maksimal 100, KKM 80).</span>
+          <span>⌨️ Pintasan: <strong>A–D</strong> / <strong>1–4</strong> untuk memilih, <strong>← / →</strong> untuk navigasi.</span>
+        </div>
+
+        <!-- Start Button -->
+        <button
+          type="submit"
+          class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-baby-700 to-baby-500 hover:from-baby-800 hover:to-baby-600 text-white font-extrabold text-base shadow-lg shadow-baby-300/60 transition transform active:scale-[0.99] flex items-center justify-center gap-2"
+        >
+          <span id="start-btn-text">Mulai Kuis</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== SCREEN 2: QUIZ INTERFACE ===================== -->
+  <div id="quiz-screen" class="hidden flex-1 flex flex-col">
+    <!-- Sticky Top Bar -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-baby-200 shadow-sm">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <!-- Left: Package & Student Name -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-baby-600 to-baby-500 text-white flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm">
+            AO
+          </div>
+          <div class="min-w-0">
+            <div id="header-student-name" class="font-bold text-slate-900 text-sm truncate">Nama Peserta</div>
+            <div class="text-xs text-baby-700 font-semibold truncate">
+              <span id="header-package-name">Paket 1</span> &bull; <span id="header-student-class" class="text-slate-500 font-normal">Kelas</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Timer, Navigator & Submit -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div id="timer-badge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-baby-100 border border-baby-200 text-baby-900 font-bold text-sm tabular-nums transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-baby-700" id="timer-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timer-display">50:00</span>
+          </div>
+
+          <button
+            type="button"
+            id="toggle-nav-btn"
+            class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:border-baby-500 hover:bg-baby-50 text-slate-700 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-baby-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span class="hidden md:inline">Daftar Soal</span>
+            <span id="answered-counter" class="bg-baby-100 text-baby-800 px-1.5 py-0.5 rounded-md text-xs font-bold">0/25</span>
+          </button>
+
+          <button
+            type="button"
+            id="header-submit-btn"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition"
+          >
+            <span>Selesai &amp; Kumpulkan</span>
+          </button>
+        </div>
+      </div>
+      <!-- Progress Bar -->
+      <div class="w-full h-1.5 bg-baby-100">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-baby-400 to-baby-600 transition-all duration-300" style="width: 4%"></div>
+      </div>
+    </header>
+
+    <!-- Main Quiz Content -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+      <!-- Question Meta & Flag -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="q-number-badge" class="px-3 py-1 rounded-full bg-baby-700 text-white text-xs font-bold">
+            Soal 1 dari 25
+          </span>
+          <span id="q-category-badge" class="px-3 py-1 rounded-full bg-baby-100 text-baby-900 text-xs font-bold">
+            Fi'il Madi
+          </span>
+        </div>
+
+        <button
+          type="button"
+          id="flag-btn"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-600 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-700 text-xs font-bold transition"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+          </svg>
+          <span id="flag-btn-text">Tandai Ragu-ragu</span>
+        </button>
+      </div>
+
+      <!-- Reading / Dialogue Box (100% Pure Arabic RTL) -->
+      <div id="passage-card" class="hidden bg-baby-50 border border-baby-200 rounded-2xl p-5 sm:p-6 shadow-sm fade-in">
+        <div class="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-baby-200/80">
+          <h3 id="passage-title" class="text-xs sm:text-sm font-bold text-baby-800 uppercase tracking-wide">Teks Bacaan / Dialog</h3>
+          <span class="text-xs text-baby-700 font-semibold bg-white px-2.5 py-0.5 rounded-full border border-baby-200">Rujukan Soal</span>
+        </div>
+        <div id="passage-content" class="arabic-passage text-xl sm:text-2xl text-slate-900 space-y-2" dir="rtl"></div>
+      </div>
+
+      <!-- Active Question Card -->
+      <div class="bg-white border border-baby-200 rounded-3xl p-5 sm:p-7 shadow-lg shadow-baby-100/70 space-y-6 fade-in">
+        <!-- Question stem in RTL Arabic -->
+        <div class="flex items-start justify-between gap-3">
+          <span id="q-index-pill" class="px-2.5 py-1 rounded-lg bg-baby-100 text-baby-800 font-extrabold text-xs shrink-0 mt-1.5">No. 1</span>
+          <h2 id="question-text" class="arabic-q text-xl sm:text-2xl font-bold text-slate-900 flex-1" dir="rtl"></h2>
+        </div>
+
+        <!-- 4 Multiple Choice Options (أ–د) in RTL Arabic -->
+        <div id="options-container" class="space-y-3"></div>
+      </div>
+
+      <!-- Bottom Navigation Controls -->
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <button
+          type="button"
+          id="prev-btn"
+          class="px-4 sm:px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm flex items-center gap-1.5 transition disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span>Sebelumnya</span>
+        </button>
+
+        <button
+          type="button"
+          id="submit-open-btn"
+          class="sm:hidden px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-200 transition"
+        >
+          Selesai
+        </button>
+
+        <button
+          type="button"
+          id="next-btn"
+          class="px-4 sm:px-5 py-2.5 rounded-xl bg-baby-600 hover:bg-baby-700 text-white font-bold text-sm shadow-md shadow-baby-200 flex items-center gap-1.5 transition disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          <span>Berikutnya</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-center text-xs text-slate-400">
+        Pintasan keyboard: <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-600 font-semibold">A–D</kbd> atau <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-600 font-semibold">1–4</kbd> pilih jawaban &bull;
+        <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-600 font-semibold">←</kbd> /
+        <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-600 font-semibold">→</kbd> pindah soal
+      </p>
+    </main>
+  </div>
+
+  <!-- Question Navigator Drawer / Modal -->
+  <div id="nav-drawer" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-baby-200 p-5 sm:p-6 space-y-4 fade-in">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-slate-900 text-base">Navigasi Soal (1–25)</h3>
+          <p class="text-xs text-slate-500">Klik nomor untuk langsung menuju soal</p>
+        </div>
+        <button type="button" id="close-nav-btn" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="nav-grid" class="grid grid-cols-5 gap-2.5"></div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2 border-t border-slate-100 text-xs text-slate-600">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-baby-600 inline-block"></span> Terjawab</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu-ragu</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Belum Dijawab</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="submit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-baby-200 p-6 space-y-4 fade-in">
+      <div class="w-12 h-12 rounded-2xl bg-baby-100 text-baby-700 flex items-center justify-center mx-auto">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <div class="text-center space-y-1.5">
+        <h3 class="text-lg font-bold text-slate-900">Selesai &amp; Kumpulkan Kuis?</h3>
+        <p id="submit-modal-summary" class="text-sm text-slate-600 leading-relaxed"></p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <button type="button" id="cancel-submit-btn" class="py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 transition">
+          Kembali ke Soal
+        </button>
+        <button type="button" id="confirm-submit-btn" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-200 transition">
+          Ya, Kumpulkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SCREEN 3: RESULTS & REPORT ===================== -->
+  <div id="result-screen" class="hidden flex-1 py-6 sm:py-10 px-4 sm:px-6 print-container">
+    <div class="max-w-4xl mx-auto space-y-6 fade-in">
+      <!-- Score Card -->
+      <div class="bg-white rounded-3xl shadow-xl shadow-baby-200/60 border border-baby-200 overflow-hidden print-card">
+        <div class="bg-gradient-to-r from-baby-700 via-baby-600 to-baby-500 px-6 sm:px-8 py-6 text-white">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">
+                Laporan Hasil Evaluasi
+              </span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">ARABIC OLYMPIAD ARENA</h1>
+              <p id="res-package-title" class="text-baby-100 text-sm font-medium mt-0.5">Paket 1</p>
+            </div>
+            <div class="bg-white/15 backdrop-blur rounded-2xl px-6 py-3 text-center border border-white/25">
+              <div class="text-xs text-baby-100 font-semibold uppercase tracking-wide">Skor Akhir</div>
+              <div id="res-score" class="text-4xl font-extrabold leading-none mt-1">0</div>
+              <div id="res-status-badge" class="inline-block mt-2 px-3 py-0.5 rounded-full text-xs font-bold bg-white text-baby-800">
+                Status
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Student Info Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
+            <div class="bg-baby-50 rounded-2xl p-3 border border-baby-100">
+              <div class="text-xs text-slate-500 font-medium">Nama Lengkap</div>
+              <div id="res-name" class="font-bold text-slate-900 mt-0.5 truncate">-</div>
+            </div>
+            <div class="bg-baby-50 rounded-2xl p-3 border border-baby-100">
+              <div class="text-xs text-slate-500 font-medium">Kelas / Sekolah</div>
+              <div id="res-class" class="font-bold text-slate-900 mt-0.5 truncate">-</div>
+            </div>
+            <div class="bg-baby-50 rounded-2xl p-3 border border-baby-100">
+              <div class="text-xs text-slate-500 font-medium">Waktu Pengerjaan</div>
+              <div id="res-time" class="font-bold text-slate-900 mt-0.5 tabular-nums">-</div>
+            </div>
+            <div class="bg-baby-50 rounded-2xl p-3 border border-baby-100">
+              <div class="text-xs text-slate-500 font-medium">Tanggal Ujian</div>
+              <div id="res-date" class="font-bold text-slate-900 mt-0.5">-</div>
+            </div>
+          </div>
+
+          <!-- Benar / Salah / Kosong Counts -->
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+              <div id="res-correct" class="text-2xl font-extrabold text-emerald-700">0</div>
+              <div class="text-xs font-bold text-emerald-800 mt-0.5">Benar</div>
+            </div>
+            <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3.5">
+              <div id="res-wrong" class="text-2xl font-extrabold text-rose-700">0</div>
+              <div class="text-xs font-bold text-rose-800 mt-0.5">Salah</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+              <div id="res-unanswered" class="text-2xl font-extrabold text-slate-700">0</div>
+              <div class="text-xs font-bold text-slate-600 mt-0.5">Kosong</div>
+            </div>
+          </div>
+
+          <!-- Download / Export Buttons (Hidden on Print) -->
+          <div class="no-print flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100">
+            <button
+              type="button"
+              id="btn-download-csv"
+              class="flex-1 min-w-[200px] py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Unduh Laporan CSV (Excel)</span>
+            </button>
+            <button
+              type="button"
+              id="btn-download-html"
+              class="flex-1 min-w-[180px] py-2.5 px-4 rounded-xl bg-baby-600 hover:bg-baby-700 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>Unduh Laporan HTML</span>
+            </button>
+            <button
+              type="button"
+              id="btn-print-pdf"
+              class="flex-1 min-w-[160px] py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              <span>Cetak / PDF</span>
+            </button>
+            <button
+              type="button"
+              id="btn-restart"
+              class="py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm transition"
+            >
+              Ulangi / Pilih Paket Lain
+            </button>
+          </div>
+
+          <!-- Category Breakdown -->
+          <div class="space-y-3 pt-2 border-t border-slate-100">
+            <h2 class="text-base font-bold text-slate-900">Analisis Penguasaan per Kategori</h2>
+            <div id="category-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Full Review -->
+          <div class="space-y-3 pt-2 border-t border-slate-100">
+            <h2 class="text-base font-bold text-slate-900">Pembahasan &amp; Kunci Jawaban Lengkap</h2>
+            <div id="review-container" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    const TOTAL_TIME_SECONDS = 50 * 60; // 50 menit
+    const KKM = 80;
+    const LETTERS = ['أ', 'ب', 'ج', 'د'];
+
+    function makeQ(id, category, text, a, b, c, d, correct, rationale, passageKey = null) {
+      return {
+        id,
+        category,
+        text,
+        passageKey,
+        options: [
+          { key: 'أ', text: a },
+          { key: 'ب', text: b },
+          { key: 'ج', text: c },
+          { key: 'د', text: d }
+        ],
+        correct,
+        rationale
+      };
+    }
+
+    // All 5 Packages — Overhauled HOTS (125 MCQs, 25 per package)
+    // Pure Arabic passages, questions & options (أ–د) with Indonesian explanations
+    const PACKAGES = [
+      {
+        id: 1,
+        name: 'Paket 1',
+        passages: {
+          p1: {
+            title: 'Teks Dialog Panjang (Soal 1–5)',
+            lines: [
+              'أَحْمَدُ: السَّلَامُ عَلَيْكُمْ، يَا أَصْدِقَائِي. هَلْ (١) ...... الْبَحْثَ الْعِلْمِيَّ الَّذِي كَلَّفَنَا بِهِ الأُسْتَاذُ فِي الْمَكْتَبَةِ أَمْسِ؟',
+              'سَلْمَى: وَعَلَيْكُمُ السَّلَامُ. أَمَّا أَنَا وَفَاطِمَةُ فَقَدْ (٢) ...... الْمَرَاجِعَ، وَلَكِنَّنَا نَحْتَاجُ إِلَى (٣) ...... إِضَافِيَّةٍ مِنْ قَاعَةِ الْحَاسُوبِ.',
+              'عُمَرُ: وَمَتَى (٤) ...... الطُّلَّابُ الْمَشْرُوعَ أَمَامَ اللَّجْنَةِ؟',
+              'أَحْمَدُ: (٥) ...... هُمْ يَوْمَ الْخَمِيسِ الْقَادِمَ، وَبَعْدَ ذَلِكَ نَحْصُلُ عَلَى الدَّرَجَةِ النِّهَائِيَّةِ.'
+            ]
+          },
+          p2: {
+            title: 'Teks Bacaan (Soal 6–10)',
+            lines: [
+              'فِي عُطْلَةِ نِهَايَةِ الأُسْبُوعِ، يَجْتَمِعُ أَفْرَادُ الأُسْرَةِ فِي (٦) ...... لِتَنَاوُلِ الْغَدَاءِ مَعًا. قَبْلَ ذَلِكَ، (٧) ...... الأُمُّ الطَّعَامَ فِي الْمَطْبَخِ مُنْذُ الصَّبَاحِ، بَيْنَمَا كَانَ الأَبُ (٨) ...... الصُّحُفَ عَلَى الأَرِيكَةِ. وَبَعْدَ الغَدَاءِ، تَذْهَبُ الأُخْتُ الصَّغِيرَةُ إِلَى غُرْفَةِ النَّوْمِ لِـ (٩) ...... مَلَابِسَهَا فِي (١٠) ...... الْخَشَبِيَّةِ.'
+            ]
+          }
+        },
+        questions: [
+          makeQ(1, "Fi'il Madi", 'الْفِعْلُ الْمَاضِي الْمُنَاسِبُ لِإِكْمَالِ الْفَرَاغِ (١) تَبَعًا لِلسِّيَاقِ هُوَ:', 'أَنْجَزْتُمْ', 'أَنْجَزْتُنَّ', 'أَنْجَزُوا', 'أَنْجَزْنَا', 'أ', "Panggilan «يَا أَصْدِقَائِي» menunjukkan lawan bicara jamak laki-laki/campuran (أَنْتُمْ), sehingga fi'il madi yang tepat adalah أَنْجَزْتُمْ.", 'p1'),
+          makeQ(2, 'Dhomir', 'الْفِعْلُ الصَّحِيحُ لِإِكْمَالِ الْفَرَاغِ (٢) مُرَاعِيًا الضَّمِيرَ قَبْلَهُ هُوَ:', 'قَرَأْتَا', 'قَرَأْنَا', 'قَرَأْنَ', 'قَرَأْتُمَا', 'ب', "Subjek «أَنَا وَفَاطِمَةُ» bermakna kami (نَحْنُ), maka fi'il madi harus menggunakan dhomir نَا → قَرَأْنَا.", 'p1'),
+          makeQ(3, "Adad Ma'dud", 'التَّرْكِيبُ الصَّحِيحُ لِلْعَدَدِ وَالْمَعْدُودِ فِي الْفَرَاغِ (٣) إِذَا كَانَ الْمَقْصُودُ «٣ كُتُبٍ» هُوَ:', 'ثَلَاثَةِ كُتُبٍ', 'ثَلَاثِ كُتُبٍ', 'ثَلَاثَةُ كُتُبٍ', 'ثَلَاثِ مَجَلَّاتٍ', 'أ', "Kata كُتُبٍ (jamak dari كِتَابٌ, mudzakkar) membutuhkan bilangan 3 mu'annats dan wajib majrur karena didahului إِلَى → ثَلَاثَةِ كُتُبٍ.", 'p1'),
+          makeQ(4, "Fi'il Mudhoriq", 'الْفِعْلُ الْمُضَارِعُ الصَّحِيحُ فِي الْجُمْلَةِ الْفِعْلِيَّةِ لِلْفَرَاغِ (٤) هُوَ:', 'يُقَدِّمُونَ', 'يُقَدِّمُ', 'تُقَدِّمُ', 'يُقَدِّمَانِ', 'ب', "Dalam jumlah fi'liyah dengan fa'il zahir (الطُّلَّابُ), fi'il di awal kalimat wajib berbentuk mufrad → يُقَدِّمُ.", 'p1'),
+          makeQ(5, 'Jumlah Ismiyah', 'كُلُّ الْعِبَارَاتِ التَّالِيَةِ تُمَثِّلُ جُمْلَةً اسْمِيَّةً صَحِيحَةً عِنْدَ تَحْوِيلِ الْفَرَاغِ (٥)، مَا عَدَا:', 'هُمْ يُقَدِّمُونَ الْمَشْرُوعَ', 'الطُّلَّابُ يُقَدِّمُونَ الْمَشْرُوعَ', 'يُقَدِّمُ الطُّلَّابُ الْمَشْرُوعَ', 'هَؤُلَاءِ يُقَدِّمُونَ الْمَشْرُوعَ', 'ج', "Pilihan ج diawali kata kerja (يُقَدِّمُ) sehingga termasuk jumlah fi'liyah, bukan jumlah ismiyah.", 'p1'),
+          makeQ(6, 'Mufrodat fil Bait', 'الْكَلِمَةُ الْمُنَاسِبَةُ لِإِكْمَالِ الْفَرَاغِ (٦) مِنْ مُفْرَدَاتِ الْبَيْتِ هِيَ:', 'غُرْفَةِ الْجُلُوسِ', 'غُرْفَةِ الطَّعَامِ', 'غُرْفَةِ الْمُذَاكَرَةِ', 'غُرْفَةِ النَّوْمِ', 'ب', "Aktivitas makan siang bersama (لِتَنَاوُلِ الْغَدَاءِ مَعًا) dilakukan di ruang makan (غُرْفَةِ الطَّعَامِ).", 'p2'),
+          makeQ(7, "Fi'il Madi", 'الْفِعْلُ الْمَاضِي الْمُنَاسِبُ لِلْفَرَاغِ (٧) وَالَّذِي يَدُلُّ عَلَى إِتْمَامِ الْعَمَلِ هُوَ:', 'طَبَخَتْ', 'طَبَخَا', 'تَطْبُخُ', 'يُطْبَخُ', 'أ', "Subjek الأُمُّ adalah mu'annats mufrad dan aktivitas terjadi sebelum makan siang (madi) → طَبَخَتْ.", 'p2'),
+          makeQ(8, "Fi'il Mudhoriq", 'الْفِعْلُ الْمُضَارِعُ الصَّحِيحُ بَعْدَ «كَانَ» فِي الْفَرَاغِ (٨) هُوَ:', 'قَرَأَ', 'يَقْرَأُ', 'تَقْرَأُ', 'يَقْرَؤُونَ', 'ب', "Struktur كَانَ + fi'il mudhoriq untuk subjek الأَبُ (mudzakkar mufrad) → يَقْرَأُ.", 'p2'),
+          makeQ(9, 'Mufrodat fil Bait', 'الْفِعْلُ الْمُنَاسِبُ لِلسِّيَاقِ فِي الْفَرَاغِ (٩) بَعْدَ لَامِ التَّعْلِيلِ هُوَ:', 'تُرَتِّبَ', 'تُنَظِّفَ', 'تَغْسِلَ', 'تَطْبُخَ', 'أ', "Konteks merapikan pakaian di kamar tidur paling tepat menggunakan تُرَتِّبَ (manshub setelah لِـ).", 'p2'),
+          makeQ(10, 'Mufrodat fil Bait', 'اسْمُ الأَثَاثِ الصَّحِيحُ لِلْفَرَاغِ (١٠) فِي الْغُرْفَةِ هُوَ:', 'الْمِرْآةِ', 'الْخِزَانَةِ', 'الْمَائِدَةِ', 'السَّرِيرِ', 'ب', "Tempat menyimpan pakaian yang terbuat dari kayu (الْخَشَبِيَّةِ) adalah lemari (الْخِزَانَةِ).", 'p2'),
+          makeQ(11, 'Jumlah Ismiyah', 'كُلُّ الْجُمَلِ التَّالِيَةِ جُمَلٌ اسْمِيَّةٌ صَحِيحَةٌ نَحْوِيًّا، مَا عَدَا:', 'الْمَدْرَسَةُ نَظِيفَةٌ', 'الطَّالِبَاتُ مُجْتَهِدَاتٌ', 'يَكْتُبُ التِّلْمِيذُ الدَّرْسَ', 'الْبَيْتَانِ كَبِيرَانِ', 'ج', "Pilihan ج diawali fi'il mudhoriq (يَكْتُبُ), sehingga bukan jumlah ismiyah."),
+          makeQ(12, "Adad Ma'dud", 'أَيُّ تَرْكِيبٍ مِنَ التَّرَاكِيبِ التَّالِيَةِ غَيْرُ صَحِيحٍ فِي قَاعِدَةِ الْعَدَدِ وَالْمَعْدُودِ؟', 'أَرْبَعَةُ أَقْلَامٍ', 'خَمْسُ نَوَافِذَ', 'ثَلَاثَةُ طَالِبَاتٍ', 'سَبْعُ سَاعَاتٍ', 'ج', "Ma'dud طَالِبَاتٍ adalah mu'annats, sehingga bilangan 3 harus mudzakkar (ثَلَاثُ طَالِبَاتٍ)."),
+          makeQ(13, 'Dhomir', 'أَيُّ جُمْلَةٍ مِنَ الْجُمَلِ التَّالِيَةِ فِيهَا خَطَأٌ فِي مُطَابَقَةِ الضَّمِيرِ لِلْفِعْلِ الْمُضَارِعِ؟', 'أَنْتُمْ تَفْهَمُونَ الدَّرْسَ', 'هُنَّ يَفْهَمْنَ الدَّرْسَ', 'أَنْتِ تَفْهَمِينَ الدَّرْسَ', 'هُمَا يَفْهَمُونَ الدَّرْسَ', 'د', "Dhomir هُمَا (mutsanna) seharusnya berpasangan dengan يَفْهَمَانِ, bukan يَفْهَمُونَ."),
+          makeQ(14, 'Jumlah Ismiyah', 'عِنْدَ تَحْوِيلِ الْجُمْلَةِ «أَغْلَقَتِ الْمُعَلِّمَاتُ النَّوَافِذَ» إِلَى جُمْلَةٍ اسْمِيَّةٍ، نَقُولُ:', 'الْمُعَلِّمَاتُ أَغْلَقْنَ النَّوَافِذَ', 'الْمُعَلِّمَاتُ أَغْلَقَتِ النَّوَافِذَ', 'الْمُعَلِّمَاتُ أَغْلَقُوا النَّوَافِذَ', 'الْمُعَلِّمَاتُ يُغْلِقْنَ النَّوَافِذَ', 'أ', "Saat diubah menjadi jumlah ismiyah, fi'il madi menyesuaikan jamak mu'annats subjeknya → أَغْلَقْنَ."),
+          makeQ(15, 'Mufrodat fil Madrasah', 'جَمِيعُ الْمُفْرَدَاتِ التَّالِيَةِ تُوجَدُ عَادَةً فِي «الْمَكْتَبَةِ الْمَدْرَسِيَّةِ»، مَا عَدَا:', 'الرَّفُّ', 'الْمُعْجَمُ', 'الْمِقْصَفُ', 'الْفِهْرِسُ', 'ج', "الْمِقْصَفُ berarti kantin sekolah, bukan bagian dari perpustakaan."),
+          makeQ(16, 'Dhomir', 'أَيُّ جُمْلَةٍ تَتَضَمَّنُ ضَمِيرًا مُسْتَتِرًا تَقْدِيرُهُ «هُوَ»؟', 'كَتَبْتُ الرِّسَالَةَ بِأَسْلُوبٍ جَمِيلٍ', 'الطَّالِبُ يَسْتَعِيرُ كِتَابًا مِنَ الْمَكْتَبَةِ', 'فَاطِمَةُ تَجْلِسُ أَمَامَ الْفَصْلِ', 'نَحْنُ نُحَافِظُ عَلَى نَظَافَةِ الْبَيْتِ', 'ب', "Fa'il dari يَسْتَعِيرُ adalah dhomir mustatir «هُوَ» yang merujuk pada الطَّالِبُ."),
+          makeQ(17, "Adad Ma'dud", '«فِي الْحَقِيبَةِ ..... مَحْفَظَةً». الْعَدَدُ الصَّحِيحُ لِلرَّقْمِ (١١) هُوَ:', 'أَحَدَ عَشَرَ', 'إِحْدَى عَشْرَةَ', 'أَحَدَ عَشْرَةَ', 'إِحْدَى عَشَرَ', 'ب', "Kata مَحْفَظَةً adalah mu'annats, sehingga bilangan 11 harus sama-sama mu'annats → إِحْدَى عَشْرَةَ."),
+          makeQ(18, "Fi'il Mudhoriq", 'الْجُمْلَةُ الَّتِي تُسَاوِي فِي الْمَعْنَى «لَمْ يَحْضُرْ عَلِيٌّ إِلَى الْمَدْرَسَةِ أَمْسِ» هِيَ:', 'عَلِيٌّ حَضَرَ إِلَى الْمَدْرَسَةِ أَمْسِ', 'مَا حَضَرَ عَلِيٌّ إِلَى الْمَدْرَسَةِ أَمْسِ', 'لَنْ يَحْضُرَ عَلِيٌّ إِلَى الْمَدْرَسَةِ غَدًا', 'لَا يَحْضُرُ عَلِيٌّ إِلَى الْمَدْرَسَةِ الْآنَ', 'ب', "لَمْ + fi'il mudhoriq bermakna negasi masa lampau, setara dengan مَا + fi'il madi."),
+          makeQ(19, "Adad Ma'dud", '«اشْتَرَى أَبِي سَيَّارَتَيْنِ ..... وَثَلَاثَ .....». الْإِكْمَالُ الصَّحِيحُ هُوَ:', 'جَمِيلَتَيْنِ – دَرَّاجَاتٍ', 'جَمِيلَيْنِ – دَرَّاجَاتٍ', 'جَمِيلَتَيْنِ – دَرَّاجَةً', 'جَمِيلَتَانِ – دَرَّاجَاتٍ', 'أ', "Na'at untuk سَيَّارَتَيْنِ (manshub mu'annats) adalah جَمِيلَتَيْنِ; ma'dud untuk ثَلَاثَ adalah jamak majrur دَرَّاجَاتٍ."),
+          makeQ(20, "Jumlah Fi'liyah", 'الْجُمْلَةُ الْفِعْلِيَّةُ الصَّحِيحَةُ نَحْوِيًّا هِيَ:', 'يَدْرُسُ الْمُؤْمِنُونَ الْقُرْآنَ', 'يَدْرُسُونَ الْمُؤْمِنُونَ الْقُرْآنَ', 'تَدْرُسُ الْمُؤْمِنُونَ الْقُرْآنَ', 'يَدْرُسُ الْمُؤْمِنِينَ الْقُرْآنَ', 'أ', "Fi'il di awal jumlah fi'liyah tetap mufrad, dan fa'il jamak mudzakkar salim berstatus rafa' dengan wau (الْمُؤْمِنُونَ)."),
+          makeQ(21, "Fi'il Madi", 'التَّحْوِيلُ الصَّحِيحُ مِنَ الْمَاضِي إِلَى الْمُضَارِعِ مَعَ الضَّمِيرِ «أَنْتُنَّ» هُوَ:', 'جَلَسْتُنَّ ← تَجْلِسْنَ', 'جَلَسْتُنَّ ← تَجْلِسُونَ', 'جَلَسْتُنَّ ← يَجْلِسْنَ', 'جَلَسْتُنَّ ← تَجْلِسِينَ', 'أ', "Bentuk mudhoriq untuk dhomir أَنْتُنَّ (kalian perempuan) diawali تَـ dan diakhiri nun niswah → تَجْلِسْنَ."),
+          makeQ(22, "Adad Ma'dud", 'التَّرْكِيبُ الدَّقِيقُ لِـ «غُرْفَتَا نَوْمٍ وَخَمْسَةُ كَرَاسِيَّ» فِي جُمْلَةٍ صَحِيحَةٍ هُوَ:', 'غُرْفَتَانِ لِلنَّوْمِ وَخَمْسَةُ كَرَاسِيَّ', 'غُرْفَتَيْنِ لِلنَّوْمِ وَخَمْسُ كَرَاسِيَّ', 'غُرْفَتَانِ لِلنَّوْمِ وَخَمْسُ كَرَاسِيَّ', 'غُرْفَتَا لِلنَّوْمِ وَخَمْسَةُ كُرْسِيٍّ', 'أ', "كَرَاسِيَّ (jamak dari كُرْسِيٌّ, mudzakkar) didahului bilangan 5 mu'annats (خَمْسَةُ)."),
+          makeQ(23, 'Mufrodat fil Madrasah', 'جَمِيعُ الثُّنَائِيَّاتِ التَّالِيَةِ صَحِيحَةٌ فِي وَظَائِفِ مَرَافِقِ الْمَدْرَسَةِ، مَا عَدَا:', 'الْمَعْمَلُ : لِلتَّجَارِبِ الْعِلْمِيَّةِ', 'الْمَقْصَفُ : لِشِرَاءِ الطَّعَامِ وَالشَّرَابِ', 'الْعِيَادَةُ : لِعِلَاجِ الطُّلَّابِ الْمَرْضَى', 'الْفِنَاءُ : لِحِفْظِ الْكُتُبِ وَالْمَرَاجِعِ', 'د', "الْفِنَاءُ adalah halaman sekolah, bukan tempat menyimpan buku (الْمَكْتَبَةُ)."),
+          makeQ(24, "Fi'il Madi", '«هُمَا ..... فِي الْمَسْجِدِ، ثُمَّ ..... إِلَى الْبَيْتِ». إِذَا كَانَ الضَّمِيرُ لِلْمُؤَنَّثِ، فَالْفِعْلَانِ هُمَا:', 'صَلَّيَا – رَجَعَا', 'صَلَّتَا – رَجَعَتَا', 'صَلَّيْتَا – رَجَعْتُمَا', 'صَلَّيْنَ – رَجَعْنَ', 'ب', "Dhomir هُمَا untuk dua perempuan menggunakan ta' ta'nits dan alif itsnain → صَلَّتَا – رَجَعَتَا."),
+          makeQ(25, "Jumlah Fi'liyah", 'كُلُّ الْجُمَلِ التَّالِيَةِ جُمَلٌ فِعْلِيَّةٌ، مَا عَدَا:', 'يَفْتَحُ الْحَارِسُ بَابَ الْمَدْرَسَةِ', 'فَتَحَ الْحَارِسُ بَابَ الْمَدْرَسَةِ', 'الْحَارِسُ يَفْتَحُ بَابَ الْمَدْرَسَةِ', 'افْتَحْ بَابَ الْمَدْرَسَةِ يَا حَارِسُ', 'ج', "Kalimat ج diawali isim (الْحَارِسُ), sehingga termasuk jumlah ismiyah.")
+        ]
+      },
+      {
+        id: 2,
+        name: 'Paket 2',
+        passages: {
+          p1: {
+            title: 'Teks Dialog Panjang (Soal 1–5)',
+            lines: [
+              'الْمُدِيرُ: يَا زَيْنَبُ وَيَا مَرْيَمُ، هَلْ (١) ...... السَّاحَةَ قَبْلَ بَدْءِ الطَّابُورِ الصَّبَاحِيِّ؟',
+              'زَيْنَبُ: نَعَمْ يَا أُسْتَاذُ، (٢) ...... مَعَ (٣) ...... طَالِبَاتٍ مِنَ الصَّفِّ السَّابِعِ.',
+              'الْمُدِيرُ: أَحْسَنْتُمَا! (٤) ...... الطَّالِبَتَانِ نَشِيطَتَانِ دَائِمًا فِي خِدْمَةِ الْمَدْرَسَةِ.',
+              'مَرْيَمُ: وَغَدًا سَـ (٥) ...... الْفَصْلَ وَنُعِدُّ مَجَلَّةَ الْحَائِطِ لِلْمُسَابَقَةِ.'
+            ]
+          },
+          p2: {
+            title: 'Teks Bacaan (Soal 6–10)',
+            lines: [
+              'فِي مَسَاءِ يَوْمِ الْجُمُعَةِ، يَدْخُلُ يُوسُفُ إِلَى (٦) ...... لِإِعْدَادِ دُرُوسِهِ. كَانَ قَدْ (٧) ...... كُتُبَهُ عَلَى الْمَكْتَبِ بَعْدَ أَنْ (٨) ...... مِنْ صَلَاةِ الْعِشَاءِ. وَبَعْدَ ذَلِكَ، (٩) ...... أُخْتُهُ الْعَشَاءَ فِي (١٠) ...... مَعَ الْوَالِدَةِ.'
+            ]
+          }
+        },
+        questions: [
+          makeQ(1, "Fi'il Madi", 'الْفِعْلُ الْمَاضِي الْمُنَاسِبُ لِلْفَرَاغِ (١) مُخَاطِبًا الطَّالِبَتَيْنِ هُوَ:', 'نَظَّفْتُمَا', 'نَظَّفْتُمْ', 'نَظَّفْتُنَّ', 'نَظَّفَتَا', 'أ', "Panggilan untuk dua siswi (زَيْنَبُ وَمَرْيَمُ) menggunakan dhomir أَنْتُمَا → نَظَّفْتُمَا.", 'p1'),
+          makeQ(2, 'Dhomir', 'الْفِعْلُ الصَّحِيحُ لِلْفَرَاغِ (٢) بِصِيغَةِ الْمُتَكَلِّمِ الْمُثَنَّى هُوَ:', 'تَعَاوَنَّا', 'تَعَاوَنَتَا', 'تَعَاوَنْتَا', 'تَعَاوَنَّ', 'أ', "Zainab dan Maryam berbicara tentang diri mereka berdua (نَحْنُ) → تَعَاوَنَّا.", 'p1'),
+          makeQ(3, "Adad Ma'dud", 'الْعَدَدُ الصَّحِيحُ لِكَلِمَةِ «طَالِبَاتٍ» فِي الْفَرَاغِ (٣) لِلرَّقْمِ (٥) هُوَ:', 'خَمْسَةَ', 'خَمْسِ', 'خَمْسَةِ', 'خَمْسَ', 'ب', "Ma'dud طَالِبَاتٍ adalah mu'annats dan didahului مَعَ (mudhaf ilaih majrur), sehingga bilangan 5 harus mudzakkar majrur → خَمْسِ.", 'p1'),
+          makeQ(4, 'Dhomir', 'الضَّمِيرُ أَوِ اسْمُ الْإِشَارَةِ الْمُنَاسِبُ لِلْفَرَاغِ (٤) هُوَ:', 'هَاتَانِ', 'هَذَانِ', 'هَؤُلَاءِ', 'تَانِكَ', 'أ', "الطَّالِبَتَانِ adalah mutsanna mu'annats dekat, maka isim isyarah yang tepat adalah هَاتَانِ.", 'p1'),
+          makeQ(5, "Fi'il Mudhoriq", 'الْفِعْلُ الْمُضَارِعُ الصَّحِيحُ بَعْدَ «سَـ» فِي الْفَرَاغِ (٥) هُوَ:', 'نُزَيِّنُ', 'تُزَيِّنُ', 'يُزَيِّنُونَ', 'نُزَيِّنَ', 'أ', "Kata kerja setelah huruf سَـ (taswif) tetap marfu' dan sesuai konteks وَنُعِدُّ (kami) → نُزَيِّنُ.", 'p1'),
+          makeQ(6, 'Mufrodat fil Bait', 'الْمَكَانُ الْمُنَاسِبُ لِلْفَرَاغِ (٦) لِإِعْدَادِ الدُّرُوسِ فِي الْبَيْتِ هُوَ:', 'غُرْفَةِ الْمُذَاكَرَةِ', 'غُرْفَةِ الضُّيُوفِ', 'غُرْفَةِ الطَّعَامِ', 'غُرْفَةِ الْغَسِيلِ', 'أ', "Ruangan di rumah untuk belajar dan mengerjakan tugas adalah غُرْفَةِ الْمُذَاكَرَةِ.", 'p2'),
+          makeQ(7, "Fi'il Madi", 'الْفِعْلُ الْمَاضِي الصَّحِيحُ بَعْدَ «كَانَ قَدْ» فِي الْفَرَاغِ (٧) هُوَ:', 'وَضَعَ', 'وَضَعَتْ', 'يَضَعُ', 'وَضَعُوا', 'أ', "Subjeknya adalah Yusuf (mudzakkar mufrad), sehingga setelah كَانَ قَدْ digunakan fi'il madi وَضَعَ.", 'p2'),
+          makeQ(8, "Fi'il Madi", 'الْفِعْلُ الْمُنَاسِبُ لِلْفَرَاغِ (٨) بَعْدَ «بَعْدَ أَنْ» بِمَعْنَى انْتَهَى هُوَ:', 'فَرَغَ', 'فَرَغَتْ', 'يَفْرُغُ', 'فَرَغَا', 'أ', "Ungkapan بَعْدَ أَنْ فَرَغَ مِنْ berarti setelah ia selesai dari shalat Isya.", 'p2'),
+          makeQ(9, "Fi'il Mudhoriq", 'الْفِعْلُ الْمُضَارِعُ الصَّحِيحُ لِلْفَرَاغِ (٩) هُوَ:', 'تُعِدُّ', 'يُعِدُّ', 'أُعِدُّ', 'نُعِدُّ', 'أ', "Subjeknya أُخْتُهُ (mu'annats mufrad) → تُعِدُّ.", 'p2'),
+          makeQ(10, 'Mufrodat fil Bait', 'الْمَكَانُ الصَّحِيحُ لِإِعْدَادِ الْعَشَاءِ فِي الْفَرَاغِ (١٠) هُوَ:', 'الْمَطْبَخِ', 'الْمَسْبَحِ', 'الْمِرْآةِ', 'السَّطْحِ', 'أ', "Tempat menyiapkan makanan di dalam rumah adalah dapur (الْمَطْبَخِ).", 'p2'),
+          makeQ(11, 'Mufrodat fil Bait', 'كُلُّ الْكَلِمَاتِ التَّالِيَةِ مِنْ أَدَوَاتِ الْمَطْبَخِ فِي الْبَيْتِ، مَا عَدَا:', 'الثَّلَّاجَةُ', 'الْمِقْلَاةُ', 'الْمِصْبَاحُ', 'الْفُرْنُ', 'ج', "الْمِصْبَاحُ adalah lampu (penerangan umum), bukan peralatan masak di dapur."),
+          makeQ(12, "Jumlah Fi'liyah", 'الْجُمْلَةُ الْفِعْلِيَّةُ الَّتِي فَاعِلُهَا مُؤَنَّثٌ مَجَازِيٌّ وَفِعْلُهَا مُطَابِقٌ هِيَ:', 'طَلَعَ الشَّمْسُ مِنَ الْمَشْرِقِ', 'طَلَعَتِ الشَّمْسُ مِنَ الْمَشْرِقِ', 'تَطْلُعُ الْقَمَرُ فِي السَّمَاءِ', 'يَطْلُعُ الشَّمْسُ صَبَاحًا', 'ب', "الشَّمْسُ adalah mu'annats majazi, sehingga fi'il madi yang tepat adalah طَلَعَتِ."),
+          makeQ(13, "Jumlah Fi'liyah", '«الْمُهَنْدِسُونَ يَبْنُونَ مَسْجِدًا جَدِيدًا». عِنْدَ تَحْوِيلِهَا إِلَى جُمْلَةٍ فِعْلِيَّةٍ نَقُولُ:', 'يَبْنُونَ الْمُهَنْدِسُونَ مَسْجِدًا جَدِيدًا', 'يَبْنِي الْمُهَنْدِسُونَ مَسْجِدًا جَدِيدًا', 'تَبْنِي الْمُهَنْدِسُونَ مَسْجِدًا جَدِيدًا', 'يَبْنِي الْمُهَنْدِسِينَ مَسْجِدًا جَدِيدًا', 'ب', "Dalam jumlah fi'liyah, fi'il di awal wajib mufrad (يَبْنِي) dan fa'il rafa' dengan wau (الْمُهَنْدِسُونَ)."),
+          makeQ(14, "Adad Ma'dud", '«اشْتَرَى التَّاجِرُ ..... قَلَمًا». الْعَدَدُ الصَّحِيحُ لِلرَّقْمِ (١٣) هُوَ:', 'ثَلَاثَةَ عَشَرَ', 'ثَلَاثَ عَشْرَةَ', 'ثَلَاثَةَ عَشْرَةَ', 'ثَلَاثَ عَشَرَ', 'أ', "Untuk angka 13–19 dengan ma'dud mudzakkar (قَلَمًا), satuan berlawanan (ثَلَاثَةَ) dan puluhan sesuai (عَشَرَ)."),
+          makeQ(15, 'Dhomir', 'أَيُّ جُمْلَةٍ مِنَ الْجُمَلِ التَّالِيَةِ تَتَضَمَّنُ ضَمِيرًا مُتَّصِلًا فِي مَحَلِّ رَفْعٍ؟', 'أَكْرَمَنِي الْمُعَلِّمُ', 'ذَهَبْنَا إِلَى الْمَدْرَسَةِ', 'قَلَمُكَ جَمِيلٌ', 'رَأَيْتُهُ فِي الْفَصْلِ', 'ب', "Dhomir نَا pada ذَهَبْنَا berposisi sebagai fa'il (rafa'). Pada opsi lain berposisi nashab/jar."),
+          makeQ(16, "Adad Ma'dud", 'أَيُّ تَرْكِيبٍ مِنَ التَّرَاكِيبِ التَّالِيَةِ صَحِيحٌ نَحْوِيًّا؟', 'تِسْعَةُ غُرَفٍ', 'تِسْعُ غُرَفٍ', 'تِسْعُ غُرْفَةٍ', 'تِسْعَةُ غُرْفَةٍ', 'ب', "غُرَفٍ adalah jamak dari غُرْفَةٌ (mu'annats), sehingga bilangan 9 harus mudzakkar (تِسْعُ غُرَفٍ)."),
+          makeQ(17, "Fi'il Madi", 'كُلُّ الْأَفْعَالِ التَّالِيَةِ مَاضِيَةٌ، مَا عَدَا:', 'اسْتَمَعَ', 'تَعَلَّمَ', 'يَنْتَظِرُ', 'شَارَكَ', 'ج', "يَنْتَظِرُ adalah fi'il mudhoriq (diawali ya' mudhoro'ah)."),
+          makeQ(18, 'Dhomir', '«أَغْلَقَتِ الْمُعَلِّمَةُ الْبَابَ». الضَّمِيرُ الْمُسْتَتِرُ فِي قَوْلِنَا «الْمُعَلِّمَةُ تُغْلِقُ الْبَابَ» هُوَ:', 'هِيَ', 'هُوَ', 'أَنْتَ', 'أَنْتِ', 'أ', "Pada jumlah ismiyah الْمُعَلِّمَةُ تُغْلِقُ الْبَابَ, fa'il dari تُغْلِقُ adalah dhomir mustatir هِيَ."),
+          makeQ(19, 'Mufrodat fil Madrasah', 'كُلُّ الْأَدَوَاتِ التَّالِيَةِ تُوجَدُ فِي الْفَصْلِ الدِّرَاسِيِّ، مَا عَدَا:', 'السَّبُّورَةُ', 'الطَّبَاشِيرُ', 'الْوِسَادَةُ', 'الْمِسْطَرَةُ', 'ج', "الْوِسَادَةُ adalah bantal (perlengkapan kamar tidur), bukan perlengkapan kelas."),
+          makeQ(20, 'Jumlah Ismiyah', '«الْمُعَلِّمُ يَشْرَحُ الدَّرْسَ». إِذَا ثَنَّيْنَا الْمُبْتَدَأَ صَارَتِ الْجُمْلَةُ:', 'الْمُعَلِّمَانِ يَشْرَحُ الدَّرْسَ', 'الْمُعَلِّمَانِ يَشْرَحَانِ الدَّرْسَ', 'الْمُعَلِّمَانِ يَشْرَحُونَ الدَّرْسَ', 'الْمُعَلِّمَيْنِ يَشْرَحَانِ الدَّرْسَ', 'ب', "Mubtada mutsanna rafa' (الْمُعَلِّمَانِ) dan khabar jumlah fi'liyah-nya wajib menyesuaikan mutsanna (يَشْرَحَانِ)."),
+          makeQ(21, 'Jumlah Ismiyah', 'أَيُّ جُمْلَةٍ مِنَ الْجُمَلِ التَّالِيَةِ لَيْسَتْ جُمْلَةً فِعْلِيَّةً؟', 'قَرَأَ الطَّالِبُ الْكِتَابَ', 'اقْرَأْ دَرْسَكَ يَا وَلَدُ', 'الطَّالِبُ قَرَأَ الْكِتَابَ', 'يَقْرَأُ الطَّالِبُ الْكِتَابَ', 'ج', "Pilihan ج diawali isim (الطَّالِبُ), sehingga termasuk jumlah ismiyah."),
+          makeQ(22, "Adad Ma'dud", '«اشْتَرَتْ أُمِّي ..... نَوَافِذَ». الْعَدَدُ (٦) الصَّحِيحُ هُوَ:', 'سِتَّةَ', 'سِتَّ', 'سِتُّ', 'سِتَّةِ', 'ب', "نَوَافِذَ (jamak dari نَافِذَةٌ, mu'annats) sebagai maf'ul bih membutuhkan bilangan 6 mudzakkar manshub → سِتَّ."),
+          makeQ(23, "Fi'il Mudhoriq", 'الْفِعْلُ الْمُضَارِعُ مِنَ الْفِعْلِ «كَتَبَ» لِلضَّمِيرِ «هُنَّ» هُوَ:', 'يَكْتُبُونَ', 'تَكْتُبْنَ', 'يَكْتُبْنَ', 'تَكْتُبِينَ', 'ج', "Untuk dhomir ghaibah jamak (هُنَّ), fi'il mudhoriq diawali يَـ dan diakhiri nun niswah → يَكْتُبْنَ."),
+          makeQ(24, "Fi'il Mudhoriq", '«الْبِنْتُ تَكْنُسُ الْغُرْفَةَ». نَفْيُ الْجُمْلَةِ فِي الْحَالِ الصَّحِيحُ هُوَ:', 'الْبِنْتُ لَمْ تَكْنُسُ', 'الْبِنْتُ لَا تَكْنُسُ', 'الْبِنْتُ مَا كَنَسَتْ', 'الْبِنْتُ لَنْ تَكْنُسُ', 'ب', "Negasi untuk waktu sekarang (hal) pada fi'il mudhoriq menggunakan لَا nāfiyah tanpa mengubah harakat akhir."),
+          makeQ(25, 'Jumlah Ismiyah', 'أَيُّ جُمْلَةٍ مِنَ الْجُمَلِ التَّالِيَةِ صَحِيحَةٌ إِعْرَابِيًّا؟', 'الْكِتَابُ مُفِيدٌ', 'الْكِتَابِ مُفِيدٌ', 'الْكِتَابَ مُفِيدٌ', 'الْكِتَابُ مُفِيدًا', 'أ', "Mubtada dan khabar dalam jumlah ismiyah wajib sama-sama berstatus rafa' → الْكِتَابُ مُفِيدٌ.")
+        ]
+      },
+      {
+        id: 3,
+        name: 'Paket 3',
+        passages: {
+          p1: {
+            title: 'Teks Dialog Panjang (Soal 1–5)',
+            lines: [
+              'عَلِيٌّ: مَتَى (١) ...... أَبُوكَ وَعَمُّكَ مِنَ السَّفَرِ إِلَى مَكَّةَ؟',
+              'خَالِدٌ: (٢) ...... قَبْلَ يَوْمَيْنِ، وَأَحْضَرَا لِي (٣) ...... هَدَايَا جَمِيلَةً.',
+              'عَلِيٌّ: (٤) ...... هُمَا الْآنَ؟ هَلْ أَسْتَطِيعُ زِيَارَتَهُمَا؟',
+              'خَالِدٌ: نَعَمْ، هُمَا فِي (٥) ...... يَسْتَرِيحَانِ بَعْدَ الرِّحْلَةِ الطَّوِيلَةِ.'
+            ]
+          },
+          p2: {
+            title: 'Teks Bacaan (Soal 6–10)',
+            lines: [
+              'ذَهَبَ الطُّلَّابُ إِلَى (٦) ...... لِإِجْرَاءِ التَّجَارِبِ الْعِلْمِيَّةِ. عِنْدَمَا (٧) ...... الْأُسْتَاذُ، وَقَفَ الْجَمِيعُ احْتِرَامًا لَهُ، ثُمَّ (٨) ...... الْأُسْتَاذُ شَرْحَ الدَّرْسِ. وَفِي نِهَايَةِ الْحِصَّةِ، (٩) ...... الطُّلَّابُ الْأَدَوَاتِ فِي (١٠) ...... الْمُخَصَّصَةِ.'
+            ]
+          }
+        },
+        questions: [
+          makeQ(1, "Fi'il Madi", 'الْفِعْلُ الْمَاضِي الصَّحِيحُ لِلْفَرَاغِ (١) فِي الْجُمْلَةِ الْفِعْلِيَّةِ هُوَ:', 'رَجَعَ', 'رَجَعَا', 'رَجَعَتْ', 'يَرْجِعُ', 'أ', "Meskipun fa'il terdiri dari dua orang (أَبُوكَ وَعَمُّكَ), fi'il di awal jumlah fi'liyah tetap mufrad → رَجَعَ.", 'p1'),
+          makeQ(2, "Fi'il Madi", 'الْفِعْلُ الْمُنَاسِبُ لِلْفَرَاغِ (٢) مُرَاعِيًا ضَمِيرَ التَّثْنِيَةِ هُوَ:', 'رَجَعَا', 'رَجَعَ', 'رَجَعُوا', 'رَجَعَتَا', 'أ', "Setelah fa'il disebutkan sebelumnya, fi'il wajib menyesuaikan mutsanna mudzakkar (أَبُوكَ وَعَمُّكَ) → رَجَعَا.", 'p1'),
+          makeQ(3, "Adad Ma'dud", 'الْعَدَدُ الصَّحِيحُ لِكَلِمَةِ «هَدَايَا» (مُفْرَدُهَا هَدِيَّةٌ) لِلرَّقْمِ (٤) هُوَ:', 'أَرْبَعَ', 'أَرْبَعَةَ', 'أَرْبَعُ', 'أَرْبَعَةِ', 'أ', "هَدَايَا adalah jamak dari هَدِيَّةٌ (mu'annats) dan berstatus maf'ul bih, maka bilangan 4 harus mudzakkar manshub → أَرْبَعَ.", 'p1'),
+          makeQ(4, 'Dhomir', 'اسْمُ الاسْتِفْهَامِ الْمُنَاسِبُ لِلْفَرَاغِ (٤) هُوَ:', 'أَيْنَ', 'مَتَى', 'كَيْفَ', 'مَنْ', 'أ', "Jawaban خالد menyebutkan tempat (فِي ...), sehingga kata tanya yang tepat adalah أَيْنَ.", 'p1'),
+          makeQ(5, 'Mufrodat fil Bait', 'الْمَكَانُ الْمُنَاسِبُ لِلرَّاحَةِ وَاسْتِقْبَالِ الزَّائِرِينَ فِي الْفَرَاغِ (٥) هُوَ:', 'غُرْفَةِ الْجُلُوسِ', 'الْمَطْبَخِ', 'الْفَصْلِ', 'الْمَلْعَبِ', 'أ', "Ruang tamu/duduk di rumah tempat beristirahat dan menerima kunjungan adalah غُرْفَةِ الْجُلُوسِ.", 'p1'),
+          makeQ(6, 'Mufrodat fil Madrasah', 'الْمَكَانُ الْمَدْرَسِيُّ الْمُنَاسِبُ لِلتَّجَارِبِ الْعِلْمِيَّةِ فِي الْفَرَاغِ (٦) هُوَ:', 'الْمَعْمَلِ', 'الْمَقْصَفِ', 'الْمَلْعَبِ', 'الْحَافِلَةِ', 'أ', "Praktikum dan eksperimen sains dilaksanakan di laboratorium (الْمَعْمَلِ).", 'p2'),
+          makeQ(7, "Fi'il Madi", 'الْفِعْلُ الْمَاضِي الصَّحِيحُ لِلْفَرَاغِ (٧) هُوَ:', 'دَخَلَ', 'دَخَلَتْ', 'يَدْخُلُ', 'دَخَلُوا', 'أ', "Subjek الْأُسْتَاذُ adalah mudzakkar mufrad dan kalimat menceritakan kejadian lampau → دَخَلَ.", 'p2'),
+          makeQ(8, "Fi'il Madi", 'الْفِعْلُ الصَّحِيحُ لِلْفَرَاغِ (٨) بِمَعْنَى شَرَعَ فِي الشَّرْحِ هُوَ:', 'بَدَأَ', 'بَدَأَتْ', 'يَبْدَأُ', 'بَدَؤُوا', 'أ', "Setelah berdiri menghormati guru, guru mulai menjelaskan (بَدَأَ).", 'p2'),
+          makeQ(9, "Fi'il Madi", 'الْفِعْلُ الْمُنَاسِبُ لِلْفَرَاغِ (٩) فِي الْجُمْلَةِ الْفِعْلِيَّةِ هُوَ:', 'أَعَادَ', 'أَعَادُوا', 'تُعِيدُ', 'أَعَدْنَ', 'أ', "Karena berada di awal klausa sebelum fa'il jamak الطُّلَّابُ, fi'il wajib mufrad → أَعَادَ.", 'p2'),
+          makeQ(10, 'Mufrodat fil Madrasah', 'الْكَلِمَةُ الصَّحِيحَةُ لِلْفَرَاغِ (١٠) بِمَعْنَى لَمَارِي/خَزَائِنَ هِيَ:', 'الْخِزَانَاتِ', 'السَّبُّورَاتِ', 'الْمَقَاعِدِ', 'الْمَرَاوِحِ', 'أ', "Alat-alat laboratorium dikembalikan ke lemari penyimpanan khusus (الْخِزَانَاتِ).", 'p2'),
+          makeQ(11, 'Dhomir', '«الطَّالِبَانِ يَذْهَبَانِ إِلَى الْمَدْرَسَةِ». الضَّمِيرُ الْمُنْفَصِلُ الَّذِي يَحُلُّ مَحَلَّ الْمُبْتَدَأِ هُوَ:', 'هُمْ', 'هُمَا', 'أَنْتُمَا', 'هُوَ', 'ب', "الطَّالِبَانِ adalah mutsanna ghaib, sehingga dhomir munfashil penggantinya adalah هُمَا."),
+          makeQ(12, 'Mufrodat fil Madrasah', 'كُلُّ مَا يَلِي مِنْ مَرَافِقِ الْمَدْرَسَةِ، مَا عَدَا:', 'الْمَعْمَلُ', 'الْمَكْتَبَةُ', 'السَّرِيرُ', 'الْمَلْعَبُ', 'ج', "السَّرِيرُ (tempat tidur) merupakan perabot rumah, bukan fasilitas sekolah."),
+          makeQ(13, "Adad Ma'dud", '«فِي الصَّفِّ ..... تِلْمِيذًا». الْعَدَدُ (١٥) الصَّحِيحُ هُوَ:', 'خَمْسَةَ عَشَرَ', 'خَمْسَ عَشْرَةَ', 'خَمْسَةَ عَشْرَةَ', 'خَمْسَ عَشَرَ', 'أ', "تِلْمِيذًا mudzakkar → satuan berlawanan (خَمْسَةَ) dan puluhan sama (عَشَرَ)."),
+          makeQ(14, "Jumlah Fi'liyah", 'أَيُّ جُمْلَةٍ مِنَ الْجُمَلِ التَّالِيَةِ خَالِيَةٌ مِنَ الْخَطَأِ النَّحْوِيِّ؟', 'ذَهَبَتِ الْأَوْلَادُ إِلَى الْمَدْرَسَةِ', 'ذَهَبَ الْأَوْلَادُ إِلَى الْمَدْرَسَةِ', 'ذَهَبُوا الْأَوْلَادُ إِلَى الْمَدْرَسَةِ', 'يَذْهَبُونَ الْأَوْلَادُ إِلَى الْمَدْرَسَةِ', 'ب', "Jumlah fi'liyah dengan fa'il jamak mudzakkar wajib menggunakan fi'il mufrad mudzakkar (ذَهَبَ)."),
+          makeQ(15, 'Dhomir', '«هَلْ قَرَأْتِ الْقِصَّةَ يَا فَاطِمَةُ؟» الْجَوَابُ الصَّحِيحُ هُوَ:', 'نَعَمْ، قَرَأْتُ الْقِصَّةَ', 'نَعَمْ، قَرَأْتِ الْقِصَّةَ', 'نَعَمْ، قَرَأَتْ الْقِصَّةَ', 'نَعَمْ، قَرَأْنَا الْقِصَّةَ', 'أ', "Pertanyaan ditujukan kepada أَنْتِ (Fathimah), sehingga jawabannya menggunakan أَنَا → قَرَأْتُ."),
+          makeQ(16, "Fi'il Mudhoriq", '«الْمُمَرِّضَةُ ..... الْمَرْضَى فِي الْعِيَادَةِ». الْفِعْلُ الْمُضَارِعُ الصَّحِيحُ هُوَ:', 'يُسَاعِدُ', 'تُسَاعِدُ', 'تُسَاعِدِينَ', 'يُسَاعِدْنَ', 'ب', "Subjek الْمُمَرِّضَةُ mu'annats mufrad → تُسَاعِدُ."),
+          makeQ(17, 'Jumlah Ismiyah', '«الْجُمْلَةُ الاسْمِيَّةُ» تَتَكَوَّنُ أَسَاسًا مِنْ رُكْنَيْنِ، هُمَا:', 'فِعْلٌ وَفَاعِلٌ', 'مُبْتَدَأٌ وَخَبَرٌ', 'فِعْلٌ وَمَفْعُولٌ', 'جَارٌّ وَمَجْرُورٌ', 'ب', "Dua rukun utama jumlah ismiyah adalah mubtada dan khabar."),
+          makeQ(18, "Adad Ma'dud", '«ثَمَانِيَةُ .....». الْمَعْدُودُ الصَّحِيحُ هُوَ:', 'طَالِبَاتٍ', 'طُلَّابٍ', 'نَوَافِذَ', 'كُرَّاسَاتٍ', 'ب', "Bilangan ثَمَانِيَةُ (mu'annats) wajib berpasangan dengan ma'dud jamak mudzakkar (طُلَّابٍ)."),
+          makeQ(19, "Fi'il Madi", 'الْفِعْلُ الْمَاضِي مِنَ الْفِعْلِ الْمُضَارِعِ «يَسْتَيْقِظُ» هُوَ:', 'اسْتَيْقَظَ', 'أَيْقَظَ', 'يَقِظَ', 'تَيَقَّظَ', 'أ', "يَسْتَيْقِظُ berasal dari fi'il tsulatsi mazid tsulatsah (اِسْتَفْعَلَ) → اسْتَيْقَظَ."),
+          makeQ(20, 'Dhomir', '«أَنْتُنَّ تَطْبُخْنَ الطَّعَامَ». الْفِعْلُ «تَطْبُخْنَ» مُسْنَدٌ إِلَى:', 'نُونِ النِّسْوَةِ', 'وَاوِ الْجَمَاعَةِ', 'أَلِفِ الاثْنَيْنِ', 'يَاءِ الْمُخَاطَبَةِ', 'أ', "Huruf nun berharakat fathah pada akhir تَطْبُخْنَ adalah nun niswah (jamak perempuan)."),
+          makeQ(21, 'Mufrodat fil Bait', 'كُلُّ الْكَلِمَاتِ التَّالِيَةِ مُذَكَّرَةٌ، مَا عَدَا:', 'بَابٌ', 'شُبَّاكٌ', 'غُرْفَةٌ', 'مِفْتَاحٌ', 'ج', "غُرْفَةٌ memiliki ta' marbuthah sehingga termasuk isim mu'annats."),
+          makeQ(22, "Adad Ma'dud", '«رَأَيْتُ ..... سَيَّارَاتٍ». الْعَدَدُ (٧) الصَّحِيحُ هُوَ:', 'سَبْعَةَ', 'سَبْعَ', 'سَبْعُ', 'سَبْعَةِ', 'ب', "سَيَّارَاتٍ (mu'annats) berstatus mudhaf ilaih, sedangkan bilangan 7 sebagai maf'ul bih harus mudzakkar manshub → سَبْعَ."),
+          makeQ(23, 'Dhomir', '«نَحْنُ نَكْتُبُ الْوَاجِبَ». عِنْدَ تَحْوِيلِ الضَّمِيرِ إِلَى «هُمْ» نَقُولُ:', 'هُمْ يَكْتُبُونَ الْوَاجِبَ', 'هُمْ تَكْتُبُونَ الْوَاجِبَ', 'هُمْ يَكْتُبْنَ الْوَاجِبَ', 'هُمْ يَكْتُبَانِ الْوَاجِبَ', 'أ', "Dhomir هُمْ berpasangan dengan fi'il mudhoriq af'alul khamsah يَكْتُبُونَ."),
+          makeQ(24, "Jumlah Fi'liyah", 'أَيُّ جُمْلَةٍ مِنَ الْجُمَلِ التَّالِيَةِ لَيْسَتْ جُمْلَةً فِعْلِيَّةً؟', 'شَرِبَ الطِّفْلُ الْحَلِيبَ', 'الطِّفْلُ شَرِبَ الْحَلِيبَ', 'يَشْرَبُ الطِّفْلُ الْحَلِيبَ', 'اشْرَبِ الْحَلِيبَ يَا طِفْلُ', 'ب', "Kalimat ب diawali isim (الطِّفْلُ), sehingga termasuk jumlah ismiyah."),
+          makeQ(25, 'Jumlah Ismiyah', '«الْمُعَلِّمُ فِي الْفَصْلِ». نَوْعُ الْخَبَرِ فِي هَذِهِ الْجُمْلَةِ هُوَ:', 'مُفْرَدٌ', 'شِبْهُ جُمْلَةٍ', 'جُمْلَةٌ اسْمِيَّةٌ', 'جُمْلَةٌ فِعْلِيَّةٌ', 'ب', "فِي الْفَصْلِ adalah susunan jar-majrur sehingga termasuk khabar syibhul jumlah.")
+        ]
+      },
+      {
+        id: 4,
+        name: 'Paket 4',
+        passages: {
+          p1: {
+            title: 'Teks Dialog Panjang (Soal 1–5)',
+            lines: [
+              'سَارَةُ: أَيْنَ (١) ...... الْبَنَاتُ الْيَوْمَ؟ لَمْ أَرَهُنَّ فِي قَاعَةِ الدَّرْسِ.',
+              'نُورَةُ: (٢) ...... إِلَى الْمَكْتَبَةِ لِيَبْحَثْنَ عَنْ (٣) ...... مَقَالَاتٍ عِلْمِيَّةٍ.',
+              'سَارَةُ: هَلْ سَـ (٤) ...... بَحْثَهُنَّ قَبْلَ انْتِهَاءِ الْحِصَّةِ الْأَخِيرَةِ؟',
+              'نُورَةُ: نَعَمْ، (٥) ...... مُجْتَهِدَاتٌ وَيُحِبِبْنَ الْعَمَلَ الْجَمَاعِيَّ.'
+            ]
+          },
+          p2: {
+            title: 'Teks Bacaan (Soal 6–10)',
+            lines: [
+              'فِي الصَّبَاحِ الْبَاكِرِ، يَسْتَيْقِظُ كَرِيمٌ مِنَ النَّوْمِ وَيُغَادِرُ (٦) ......، ثُمَّ يَتَوَضَّأُ فِي (٧) ...... . بَعْدَ الصَّلَاةِ، (٨) ...... الْإِفْطَارَ مَعَ (٩) ...... أَفْرَادِ الْأُسْرَةِ، وَفِي السَّابِعَةِ يَحْمِلُ حَقِيبَتَهُ وَيَتَّجِهُ إِلَى (١٠) ...... .'
+            ]
+          }
+        },
+        questions: [
+          makeQ(1, "Fi'il Madi", 'الْفِعْلُ الْمَاضِي الصَّحِيحُ فِي الْجُمْلَةِ الْفِعْلِيَّةِ لِلْفَرَاغِ (١) هُوَ:', 'ذَهَبَتِ', 'ذَهَبْنَ', 'ذَهَبَا', 'ذَهَبُوا', 'أ', "Di awal jumlah fi'liyah sebelum fa'il jamak mu'annats (الْبَنَاتُ), fi'il wajib mufrad mu'annats → ذَهَبَتِ.", 'p1'),
+          makeQ(2, "Fi'il Madi", 'الْفِعْلُ الصَّحِيحُ لِلْفَرَاغِ (٢) عِنْدَمَا يَسْتَتِرُ الضَّمِيرُ هُوَ:', 'ذَهَبْنَ', 'ذَهَبَتَا', 'ذَهَبَتْ', 'ذَهَبُوا', 'أ', "Merujuk pada الْبَنَاتُ (هُنَّ), maka bentuk fi'il madi adalah ذَهَبْنَ.", 'p1'),
+          makeQ(3, "Adad Ma'dud", 'الْعَدَدُ الصَّحِيحُ لِكَلِمَةِ «مَقَالَاتٍ» لِلرَّقْمِ (٧) فِي الْفَرَاغِ (٣) هُوَ:', 'سَبْعِ', 'سَبْعَةِ', 'سَبْعُ', 'سَبْعَةُ', 'أ', "مَقَالَاتٍ mu'annats dan didahului عَنْ (majrur) → bilangan 7 harus mudzakkar majrur سَبْعِ.", 'p1'),
+          makeQ(4, "Fi'il Mudhoriq", 'الْفِعْلُ الْمُضَارِعُ الصَّحِيحُ بَعْدَ «سَـ» فِي الْفَرَاغِ (٤) هُوَ:', 'يُنْهِينَ', 'تُنْهِينَ', 'يُنْهُونَ', 'تُنْهِي', 'أ', "Subjeknya الْبَنَاتُ (هُنَّ/ghaibah jamak) → يُنْهِينَ.", 'p1'),
+          makeQ(5, 'Dhomir', 'الضَّمِيرُ الْمُنْفَصِلُ الصَّحِيحُ لِلْفَرَاغِ (٥) هُوَ:', 'هُنَّ', 'أَنْتُنَّ', 'هُمَا', 'نَحْنُ', 'أ', "Khabar مُجْتَهِدَاتٌ adalah jamak mu'annats ghaib → هُنَّ.", 'p1'),
+          makeQ(6, 'Mufrodat fil Bait', 'الْكَلِمَةُ الْمُنَاسِبَةُ لِلْفَرَاغِ (٦) فِي الْبَيْتِ هِيَ:', 'السَّرِيرَ', 'الْمَائِدَةَ', 'الْمَكْتَبَ', 'الْخِزَانَةَ', 'أ', "Setelah bangun tidur, tempat yang ditinggalkan adalah ranjang/tempat tidur (السَّرِيرَ).", 'p2'),
+          makeQ(7, 'Mufrodat fil Bait', 'الْمَكَانُ الصَّحِيحُ لِلْوُضُوءِ فِي الْفَرَاغِ (٧) هُوَ:', 'الْحَمَّامِ', 'الْمَطْبَخِ', 'غُرْفَةِ النَّوْمِ', 'الشُّرْفَةِ', 'أ', "Tempat berwudu di dalam rumah adalah kamar mandi (الْحَمَّامِ).", 'p2'),
+          makeQ(8, "Fi'il Mudhoriq", 'الْفِعْلُ الْمُضَارِعُ الصَّحِيحُ لِلْفَرَاغِ (٨) هُوَ:', 'يَتَنَاوَلُ', 'تَتَنَاوَلُ', 'نَتَنَاوَلُ', 'يَتَنَاوَلُونَ', 'أ', "Subjeknya adalah Karim (mudzakkar mufrad) → يَتَنَاوَلُ.", 'p2'),
+          makeQ(9, "Adad Ma'dud", 'الْعَدَدُ الصَّحِيحُ لِكَلِمَةِ «أَفْرَادِ» (مُفْرَدُهَا فَرْدٌ) لِلرَّقْمِ (٤) هُوَ:', 'أَرْبَعَةِ', 'أَرْبَعِ', 'أَرْبَعَةُ', 'أَرْبَعُ', 'أ', "فَرْدٌ mudzakkar dan didahului مَعَ (majrur) → bilangan 4 mu'annats majrur أَرْبَعَةِ.", 'p2'),
+          makeQ(10, 'Mufrodat fil Madrasah', 'الْوِجْهَةُ الْمُنَاسِبَةُ لِلْفَرَاغِ (١٠) فِي السَّاعَةِ السَّابِعَةِ هِيَ:', 'الْمَدْرَسَةِ', 'السُّوقِ', 'الْمَطْبَخِ', 'الْمَطَارِ', 'أ', "Membawa tas pada pukul tujuh pagi merujuk pada berangkat ke sekolah (الْمَدْرَسَةِ).", 'p2'),
+          makeQ(11, 'Jumlah Ismiyah', '«يَتَعَلَّمُ الطُّلَّابُ اللُّغَةَ الْعَرَبِيَّةَ». عِنْدَ تَحْوِيلِهَا إِلَى جُمْلَةٍ اسْمِيَّةٍ نَقُولُ:', 'الطُّلَّابُ يَتَعَلَّمُونَ اللُّغَةَ الْعَرَبِيَّةَ', 'الطُّلَّابُ يَتَعَلَّمُ اللُّغَةَ الْعَرَبِيَّةَ', 'الطُّلَّابُ تَتَعَلَّمُونَ اللُّغَةَ الْعَرَبِيَّةَ', 'الطُّلَّابُ يَتَعَلَّمْنَ اللُّغَةَ الْعَرَبِيَّةَ', 'أ', "Khabar jumlah fi'liyah untuk mubtada jamak mudzakkar wajib memakai wau jama'ah → يَتَعَلَّمُونَ."),
+          makeQ(12, "Adad Ma'dud", '«فِي الْحَدِيقَةِ ..... شَجَرَةً». الْعَدَدُ (١٢) الصَّحِيحُ هُوَ:', 'اثْنَتَا عَشْرَةَ', 'اثْنَا عَشَرَ', 'اثْنَتَيْ عَشْرَةَ', 'اثْنَيْ عَشَرَ', 'أ', "شَجَرَةً mu'annats dan berposisi mubtada mu'akhkhar (rafa'), sehingga yang tepat adalah اثْنَتَا عَشْرَةَ."),
+          makeQ(13, "Fi'il Mudhoriq", 'كُلُّ الْأَفْعَالِ التَّالِيَةِ مُضَارِعَةٌ، مَا عَدَا:', 'يَخْرُجُ', 'تَخْرُجُ', 'خَرَجَ', 'نَخْرُجُ', 'ج', "خَرَجَ adalah fi'il madi, bukan fi'il mudhoriq."),
+          makeQ(14, "Fi'il Madi", '«أَنْتَ ..... الْكُرَةَ مَعَ أَصْدِقَائِكَ». الْفِعْلُ الْمَاضِي الصَّحِيحُ هُوَ:', 'لَعِبْتَ', 'لَعِبْتِ', 'لَعِبْتُ', 'لَعِبَ', 'أ', "Dhomir أَنْتَ ditandai ta' mutaharrikah berharakat fathah → لَعِبْتَ."),
+          makeQ(15, 'Mufrodat fil Madrasah', 'الْمَكَانُ الَّذِي نَشْتَرِي مِنْهُ الطَّعَامَ فِي الْمَدْرَسَةِ هُوَ:', 'الْمَقْصَفُ', 'الْمَكْتَبَةُ', 'الْمَعْمَلُ', 'الْعِيَادَةُ', 'أ', "Kantin sekolah tempat membeli makanan adalah الْمَقْصَفُ."),
+          makeQ(16, "Fi'il Mudhoriq", '«الطَّبِيبَانِ ..... الْمَرْضَى بِإِخْلَاصٍ». الْفِعْلُ الصَّحِيحُ هُوَ:', 'يُعَالِجَانِ', 'يُعَالِجُ', 'يُعَالِجُونَ', 'تُعَالِجَانِ', 'أ', "Mubtada mutsanna mudzakkar (الطَّبِيبَانِ) membutuhkan fi'il mudhoriq يُعَالِجَانِ."),
+          makeQ(17, "Adad Ma'dud", '«ثَلَاثَةُ .....». الْمَعْدُودُ الصَّحِيحُ هُوَ:', 'أَقْلَامٍ', 'سَاعَاتٍ', 'نَوَافِذَ', 'غُرَفٍ', 'أ', "ثَلَاثَةُ (mu'annats) wajib berpasangan dengan jamak mudzakkar (أَقْلَامٍ)."),
+          makeQ(18, 'Mufrodat fil Bait', 'كُلُّ هَذِهِ الْمُفْرَدَاتِ تُوجَدُ فِي غُرْفَةِ النَّوْمِ، مَا عَدَا:', 'السَّرِيرُ', 'الْوِسَادَةُ', 'الْبِطَانِيَّةُ', 'الْغَسَّالَةُ', 'د', "الْغَسَّالَةُ (mesin cuci) berada di ruang cuci/kamar mandi, bukan di kamar tidur."),
+          makeQ(19, 'Jumlah Ismiyah', '«هَاتَانِ الطَّالِبَتَانِ مُجْتَهِدَتَانِ». الْمُبْتَدَأُ فِي هَذِهِ الْجُمْلَةِ يَدُلُّ عَلَى:', 'مُفْرَدٍ', 'مُثَنًّى مُؤَنَّثٍ', 'مُثَنًّى مُذَكَّرٍ', 'جَمْعٍ مُؤَنَّثٍ', 'ب', "هَاتَانِ adalah isim isyarah untuk mutsanna mu'annats."),
+          makeQ(20, "Fi'il Mudhoriq", '«ذَهَبَتْ أُمِّي إِلَى السُّوقِ». عِنْدَ تَحْوِيلِ الْفِعْلِ إِلَى الْمُضَارِعِ نَقُولُ:', 'تَذْهَبُ أُمِّي إِلَى السُّوقِ', 'يَذْهَبُ أُمِّي إِلَى السُّوقِ', 'نَذْهَبُ أُمِّي إِلَى السُّوقِ', 'أَذْهَبُ أُمِّي إِلَى السُّوقِ', 'أ', "Subjek أُمِّي mu'annats mufrad → تَذْهَبُ."),
+          makeQ(21, 'Dhomir', 'كُلُّ الضَّمَائِرِ التَّالِيَةِ لِلْمُخَاطَبِ، مَا عَدَا:', 'أَنْتَ', 'أَنْتِ', 'أَنْتُمْ', 'نَحْنُ', 'د', "نَحْنُ adalah dhomir mutakallim (orang pertama jamak), bukan mukhathab."),
+          makeQ(22, 'Jumlah Ismiyah', '«فِي الْفَصْلِ مَكْتَبٌ جَدِيدٌ». نَوْعُ هَذِهِ الْجُمْلَةِ هُوَ:', 'اسْمِيَّةٌ', 'فِعْلِيَّةٌ', 'أَمْرِيَّةٌ', 'نَاهِيَةٌ', 'أ', "Kalimat yang terdiri dari khabar muqaddam (فِي الْفَصْلِ) dan mubtada mu'akhkhar (مَكْتَبٌ) adalah jumlah ismiyah."),
+          makeQ(23, "Adad Ma'dud", '«رَأَيْتُ أَحَدَ عَشَرَ .....». الْمَعْدُودُ الصَّحِيحُ هُوَ:', 'كَوْكَبًا', 'نَجْمَةً', 'سَاعَةً', 'غُرْفَةً', 'أ', "أَحَدَ عَشَرَ (mudzakkar) wajib diikuti ma'dud mufrad manshub mudzakkar → كَوْكَبًا."),
+          makeQ(24, "Jumlah Fi'liyah", '«يَقْرَأُ الطُّلَّابُ الْقُرْآنَ». إِعْرَابُ كَلِمَةِ «الطُّلَّابُ» هُوَ:', 'فَاعِلٌ مَرْفُوعٌ', 'مُبْتَدَأٌ مَرْفُوعٌ', 'خَبَرٌ مَرْفُوعٌ', 'مَفْعُولٌ بِهِ مَنْصُوبٌ', 'أ', "Isim marfu' yang melakukan pekerjaan setelah fi'il disebut fa'il."),
+          makeQ(25, 'Dhomir', '«هُمَا كَتَبَا الدَّرْسَ بِخَطٍّ جَمِيلٍ». الْفِعْلُ «كَتَبَا» مُسْنَدٌ إِلَى:', 'مُثَنًّى مُذَكَّرٍ', 'مُثَنًّى مُؤَنَّثٍ', 'جَمْعٍ مُذَكَّرٍ', 'جَمْعٍ مُؤَنَّثٍ', 'أ', "كَتَبَا tanpa ta' ta'nits merujuk pada dua laki-laki (mutsanna mudzakkar).")
+        ]
+      },
+      {
+        id: 5,
+        name: 'Paket 5',
+        passages: {
+          p1: {
+            title: 'Teks Dialog Panjang (Soal 1–5)',
+            lines: [
+              'إِبْرَاهِيمُ: يَا أَبِي، كَمْ كِتَابًا (١) ...... فِي الْمَكْتَبَةِ الْمَرْكَزِيَّةِ هَذَا الْأُسْبُوعَ؟',
+              'الْأَبُ: (٢) ...... (٣) ...... كُتُبٍ فِي التَّارِيخِ الْإِسْلَامِيِّ وَالنَّحْوِ.',
+              'إِبْرَاهِيمُ: هَلْ (٤) ...... أَخِي أَنْ يَسْتَعِيرَ بَعْضَهَا غَدًا؟',
+              'الْأَبُ: نَعَمْ، (٥) ...... طَالِبَانِ مُجِدَّانِ وَيَسْتَحِقَّانِ الدَّعْمَ دَائِمًا.'
+            ]
+          },
+          p2: {
+            title: 'Teks Bacaan (Soal 6–10)',
+            lines: [
+              'نَظَّمَتِ الْمَدْرَسَةُ رِحْلَةً عِلْمِيَّةً. (٦) ...... الْحَافِلَةُ فِي السَّاعَةِ الثَّامِنَةِ، وَكَانَ الطُّلَّابُ (٧) ...... الْأَنَاشِيدَ بِحَمَاسٍ. عِنْدَمَا وَصَلُوا إِلَى الْمَتْحَفِ، رَأَوْا (٨) ...... لَوْحَةٍ قَدِيمَةٍ، ثُمَّ عَادُوا إِلَى (٩) ...... قَبْلَ (١٠) ...... .'
+            ]
+          }
+        },
+        questions: [
+          makeQ(1, "Fi'il Madi", 'الْفِعْلُ الْمَاضِي الْمُنَاسِبُ لِلْفَرَاغِ (١) مُخَاطِبًا الْأَبَ هُوَ:', 'اشْتَرَيْتَ', 'اشْتَرَيْتِ', 'اشْتَرَيْتُ', 'اشْتَرَى', 'أ', "Pertanyaan ditujukan kepada ayah (أَنْتَ), sehingga menggunakan fi'il madi اشْتَرَيْتَ.", 'p1'),
+          makeQ(2, 'Dhomir', 'الْفِعْلُ الصَّحِيحُ لِلْفَرَاغِ (٢) عِنْدَ الْإِجَابَةِ هُوَ:', 'اشْتَرَيْتُ', 'اشْتَرَيْتَ', 'اشْتَرَيْنَا', 'اشْتَرَى', 'أ', "Ayah menjawab untuk dirinya sendiri (أَنَا) → اشْتَرَيْتُ.", 'p1'),
+          makeQ(3, "Adad Ma'dud", 'الْعَدَدُ الصَّحِيحُ لِكَلِمَةِ «كُتُبٍ» لِلرَّقْمِ (٦) فِي الْفَرَاغِ (٣) هُوَ:', 'سِتَّةَ', 'سِتَّ', 'سِتَّةُ', 'سِتُّ', 'أ', "كُتُبٍ (jamak dari كِتَابٌ, mudzakkar) sebagai maf'ul bih membutuhkan bilangan 6 mu'annats manshub → سِتَّةَ.", 'p1'),
+          makeQ(4, "Fi'il Mudhoriq", 'الْفِعْلُ الْمُضَارِعُ الصَّحِيحُ لِلْفَرَاغِ (٤) هُوَ:', 'يَسْتَطِيعُ', 'تَسْتَطِيعُ', 'أَسْتَطِيعُ', 'يَسْتَطِيعُونَ', 'أ', "Fa'il adalah أَخِي (mudzakkar mufrad) → يَسْتَطِيعُ.", 'p1'),
+          makeQ(5, 'Dhomir', 'الضَّمِيرُ الْمُنْفَصِلُ الصَّحِيحُ لِلْفَرَاغِ (٥) هُوَ:', 'أَنْتُمَا', 'هُمَا', 'أَنْتُمْ', 'هُمْ', 'أ', "Ayah memuji Ibrahim dan saudaranya secara langsung dengan khabar mutsanna (طَالِبَانِ مُجِدَّانِ) → أَنْتُمَا.", 'p1'),
+          makeQ(6, "Fi'il Madi", 'الْفِعْلُ الْمَاضِي الصَّحِيحُ لِلْفَرَاغِ (٦) هُوَ:', 'انْطَلَقَتِ', 'انْطَلَقَ', 'تَنْطَلِقُ', 'انْطَلَقْنَ', 'أ', "Subjek الْحَافِلَةُ mu'annats mufrad dan kalimat bermakna lampau → انْطَلَقَتِ.", 'p2'),
+          makeQ(7, "Fi'il Mudhoriq", 'الْفِعْلُ الْمُضَارِعُ الصَّحِيحُ بَعْدَ «كَانَ» فِي الْفَرَاغِ (٧) هُوَ:', 'يُنْشِدُونَ', 'يُنْشِدُ', 'تُنْشِدُونَ', 'يُنْشِدْنَ', 'أ', "Subjek الطُّلَّابُ jamak mudzakkar disebutkan sebelum fi'il (khabar kāna) → يُنْشِدُونَ.", 'p2'),
+          makeQ(8, "Adad Ma'dud", 'الْعَدَدُ الصَّحِيحُ لِكَلِمَةِ «لَوْحَةٍ» لِلرَّقْمِ (١٤) فِي الْفَرَاغِ (٨) هُوَ:', 'أَرْبَعَ عَشْرَةَ', 'أَرْبَعَةَ عَشَرَ', 'أَرْبَعَ عَشَرَ', 'أَرْبَعَةَ عَشْرَةَ', 'أ', "لَوْحَةٍ adalah mu'annats, sehingga satuan mudzakkar (أَرْبَعَ) dan puluhan mu'annats (عَشْرَةَ).", 'p2'),
+          makeQ(9, 'Mufrodat fil Madrasah', 'الْمَكَانُ الَّذِي يَعُودُ إِلَيْهِ الطُّلَّابُ بَعْدَ الرِّحْلَةِ هُوَ:', 'الْمَدْرَسَةِ', 'الْمَطْبَخِ', 'الْمِقْصَفِ', 'السَّرِيرِ', 'أ', "Rombongan karya wisata sekolah kembali ke sekolah (الْمَدْرَسَةِ).", 'p2'),
+          makeQ(10, 'Mufrodat fil Bait', 'الْوَقْتُ الْمُنَاسِبُ لِلْعَوْدَةِ إِلَى الْمَدْرَسَةِ قَبْلَ الْمَسَاءِ هُوَ:', 'الْمَغْرِبِ', 'الْفَجْرِ', 'السَّحُورِ', 'مُنْتَصَفِ اللَّيْلِ', 'أ', "Secara konteks wajar, rombongan kembali sebelum waktu Magrib (الْمَغْرِبِ).", 'p2'),
+          makeQ(11, 'Dhomir', '«الْمُعَلِّمُونَ يَشْرَحُونَ الدَّرْسَ». الْفِعْلُ «يَشْرَحُونَ» مُسْنَدٌ إِلَى:', 'وَاوِ الْجَمَاعَةِ', 'أَلِفِ الاثْنَيْنِ', 'نُونِ النِّسْوَةِ', 'يَاءِ الْمُخَاطَبَةِ', 'أ', "Dhomir muttashil yang bersambung pada يَشْرَحُونَ adalah wau jama'ah."),
+          makeQ(12, "Adad Ma'dud", '«قَرَأْتُ أَرْبَعَةَ عَشَرَ .....». الْمَعْدُودُ الصَّحِيحُ هُوَ:', 'كِتَابًا', 'مَجَلَّةً', 'قِصَّةً', 'صَحِيفَةً', 'أ', "Bilangan أَرْبَعَةَ عَشَرَ membutuhkan ma'dud mufrad manshub mudzakkar → كِتَابًا."),
+          makeQ(13, 'Mufrodat fil Bait', 'كُلُّ هَذِهِ الْأَمَاكِنِ فِي الْبَيْتِ، مَا عَدَا:', 'الصَّالَةُ', 'الْحَمَّامُ', 'الْمَطْبَخُ', 'الْفَصْلُ', 'د', "الْفَصْلُ (ruang kelas) merupakan bagian dari sekolah, bukan rumah."),
+          makeQ(14, "Jumlah Fi'liyah", '«شَرِبَ أَحْمَدُ الْمَاءَ الْبَارِدَ». نَوْعُ هَذِهِ الْجُمْلَةِ هُوَ:', 'جُمْلَةٌ فِعْلِيَّةٌ', 'جُمْلَةٌ اسْمِيَّةٌ', 'شِبْهُ جُمْلَةٍ', 'نِدَاءٌ', 'أ', "Diawali kata kerja lampau (شَرِبَ), sehingga termasuk jumlah fi'liyah."),
+          makeQ(15, "Fi'il Madi", '«هُنَّ ..... إِلَى السُّوقِ». الْفِعْلُ الْمَاضِي الصَّحِيحُ هُوَ:', 'ذَهَبْنَ', 'ذَهَبُوا', 'ذَهَبَتَا', 'ذَهَبْتُنَّ', 'أ', "Dhomir هُنَّ berpasangan dengan fi'il madi berakhiran nun niswah → ذَهَبْنَ."),
+          makeQ(16, "Fi'il Mudhoriq", '«الْقِطُّ ..... عَلَى السَّرِيرِ». الْفِعْلُ الْمُضَارِعُ الصَّحِيحُ هُوَ:', 'يَنَامُ', 'تَنَامُ', 'نَنَامُ', 'أَنَامُ', 'أ', "الْقِطُّ adalah mudzakkar mufrad → يَنَامُ."),
+          makeQ(17, "Fi'il Madi", '«أَنْتُمْ تَفْهَمُونَ الدَّرْسَ». إِذَا حَوَّلْنَا الْفِعْلَ إِلَى الْمَاضِي نَقُولُ:', 'أَنْتُمْ فَهِمْتُمُ الدَّرْسَ', 'أَنْتُمْ فَهِمُوا الدَّرْسَ', 'أَنْتُمْ فَهِمْتُنَّ الدَّرْسَ', 'أَنْتُمْ فَهِمْنَا الدَّرْسَ', 'أ', "Bentuk fi'il madi untuk dhomir أَنْتُمْ adalah فَهِمْتُمْ (dibaca فَهِمْتُمُ saat bertemu alif lam)."),
+          makeQ(18, "Adad Ma'dud", '«تِسْعُ .....». الْمَعْدُودُ الصَّحِيحُ هُوَ:', 'كُرَّاسَاتٍ', 'أَقْلَامٍ', 'دَفَاتِرَ', 'كُتُبٍ', 'أ', "Bilangan تِسْعُ (mudzakkar) wajib berpasangan dengan ma'dud jamak mu'annats (كُرَّاسَاتٍ)."),
+          makeQ(19, 'Jumlah Ismiyah', '«الْكِتَابُ فَوْقَ الْمَكْتَبِ». إِعْرَابُ كَلِمَةِ «الْكِتَابُ» هُوَ:', 'مُبْتَدَأٌ مَرْفُوعٌ', 'خَبَرٌ مَرْفُوعٌ', 'فَاعِلٌ مَرْفُوعٌ', 'مَفْعُولٌ بِهِ مَنْصُوبٌ', 'أ', "Isim ma'rifah yang mengawali jumlah ismiyah berstatus mubtada marfu'."),
+          makeQ(20, "Fi'il Madi", 'كُلُّ هَذِهِ الْأَفْعَالِ تَدُلُّ عَلَى الْمَاضِي، مَا عَدَا:', 'كَتَبَ', 'جَلَسَ', 'أَكَلَ', 'يَشْرَبُ', 'د', "يَشْرَبُ adalah fi'il mudhoriq (sedang/akan minum)."),
+          makeQ(21, 'Jumlah Ismiyah', '«الْغُرْفَةُ .....». الْخَبَرُ الصَّحِيحُ لِلْمُبْتَدَأِ هُوَ:', 'وَاسِعَةٌ', 'وَاسِعٌ', 'وَاسِعَةً', 'وَاسِعَةٍ', 'أ', "الْغُرْفَةُ mu'annats, sehingga khabar harus mu'annats dan rafa' → وَاسِعَةٌ."),
+          makeQ(22, "Adad Ma'dud", '«فِي الْمَدْرَسَةِ ثَلَاثَةُ .....». الْمَعْدُودُ الصَّحِيحُ هُوَ:', 'فُصُولٍ', 'مَكْتَبَاتٍ', 'سَاحَاتٍ', 'غُرَفٍ', 'أ', "ثَلَاثَةُ (mu'annats) berpasangan dengan jamak mudzakkar (فُصُولٍ)."),
+          makeQ(23, 'Mufrodat fil Madrasah', 'كُلُّ هَذِهِ الْمُفْرَدَاتِ مُرْتَبِطَةٌ بِالدِّرَاسَةِ، مَا عَدَا:', 'الْمُعَلِّمُ', 'الدَّفْتَرُ', 'الْقَلَمُ', 'الْمَوْقِدُ', 'د', "الْمَوْقِدُ adalah kompor (peralatan dapur di rumah)."),
+          makeQ(24, 'Dhomir', '«أَنْتُمَا تَدْرُسَانِ بِجِدٍّ». الضَّمِيرُ «أَنْتُمَا» يَدُلُّ عَلَى:', 'الْمُثَنَّى الْمُخَاطَبِ', 'الْمُثَنَّى الْغَائِبِ', 'الْجَمْعِ الْمُخَاطَبِ', 'الْمُفْرَدِ الْمُخَاطَبِ', 'أ', "أَنْتُمَا adalah kata ganti orang kedua ganda (mutsanna mukhathab)."),
+          makeQ(25, "Fi'il Madi", '«تُغْلِقُ أُخْتِي النَّافِذَةَ». عِنْدَ تَحْوِيلِ الْفِعْلِ إِلَى الْمَاضِي نَقُولُ:', 'أَغْلَقَتْ أُخْتِي النَّافِذَةَ', 'أَغْلَقَ أُخْتِي النَّافِذَةَ', 'تَغْلُقُ أُخْتِي النَّافِذَةَ', 'أُغْلِقُ أُخْتِي النَّافِذَةَ', 'أ', "Fi'il madi dari تُغْلِقُ untuk subjek mu'annats أُخْتِي adalah أَغْلَقَتْ.")
+        ]
+      }
+    ];
+
+    // App State
+    let selectedPackageId = 1;
+    let state = {
+      studentName: '',
+      studentClass: '',
+      examDate: '',
+      pkg: null,
+      questions: [],
+      currentIndex: 0,
+      answers: {},
+      flags: new Set(),
+      secondsLeft: TOTAL_TIME_SECONDS,
+      timerInterval: null,
+      isFinished: false,
+      lastReport: null
+    };
+
+    // Helpers
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function sanitizeFile(str) {
+      return str.trim().replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '') || 'Peserta';
+    }
+
+    // Render Package Cards strictly labeled "Paket 1" .. "Paket 5"
+    function renderPackageCards() {
+      const grid = document.getElementById('package-grid');
+      grid.innerHTML = PACKAGES.map(pkg => {
+        const isActive = pkg.id === selectedPackageId;
+        return `
+          <button
+            type="button"
+            data-pkg-id="${pkg.id}"
+            class="pkg-card text-left p-4 rounded-2xl border-2 transition flex flex-col justify-between gap-2 ${
+              isActive
+                ? 'border-baby-600 bg-baby-50 shadow-md shadow-baby-200/70'
+                : 'border-slate-200 bg-white hover:border-baby-300 hover:bg-baby-50/40'
+            }"
+          >
+            <div class="flex items-center justify-between gap-2 w-full">
+              <span class="w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-sm ${
+                isActive ? 'bg-baby-600 text-white' : 'bg-baby-100 text-baby-800'
+              }">${pkg.id}</span>
+              ${isActive ? '<span class="text-xs font-bold text-baby-700">✓ Dipilih</span>' : ''}
+            </div>
+            <div>
+              <div class="font-extrabold text-slate-900 text-sm">${pkg.name}</div>
+              <div class="text-xs text-slate-500 mt-0.5">25 soal • 50 menit</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.pkg-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedPackageId = Number(btn.getAttribute('data-pkg-id'));
+          renderPackageCards();
+          const chosen = PACKAGES.find(p => p.id === selectedPackageId);
+          document.getElementById('start-btn-text').textContent = `Mulai Kuis — ${chosen.name}`;
+        });
+      });
+    }
+
+    // Start Quiz
+    function startQuiz(e) {
+      e.preventDefault();
+      const name = document.getElementById('student-name').value.trim();
+      const cls = document.getElementById('student-class').value.trim();
+      if (!name || !cls) return;
+
+      const pkg = PACKAGES.find(p => p.id === selectedPackageId);
+      const shuffleQ = document.getElementById('shuffle-questions').checked;
+      const shuffleO = document.getElementById('shuffle-options').checked;
+
+      let prepared = pkg.questions.map(q => ({
+        ...q,
+        displayOptions: shuffleO ? shuffleArray(q.options) : [...q.options]
+      }));
+      if (shuffleQ) prepared = shuffleArray(prepared);
+
+      state = {
+        studentName: name,
+        studentClass: cls,
+        examDate: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' }),
+        pkg,
+        questions: prepared,
+        currentIndex: 0,
+        answers: {},
+        flags: new Set(),
+        secondsLeft: TOTAL_TIME_SECONDS,
+        timerInterval: null,
+        isFinished: false,
+        lastReport: null
+      };
+
+      document.getElementById('header-student-name').textContent = state.studentName;
+      document.getElementById('header-student-class').textContent = state.studentClass;
+      document.getElementById('header-package-name').textContent = pkg.name;
+
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('hidden');
+
+      renderQuestion();
+      startTimer();
+    }
+
+    // 50-minute Countdown Timer (amber < 10 min, red < 5 min, auto-submit at 00:00)
+    function startTimer() {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      updateTimerUI();
+      state.timerInterval = setInterval(() => {
+        if (state.isFinished) return;
+        state.secondsLeft--;
+        updateTimerUI();
+        if (state.secondsLeft <= 0) {
+          clearInterval(state.timerInterval);
+          finishQuiz();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById('timer-display');
+      const badge = document.getElementById('timer-badge');
+      const icon = document.getElementById('timer-icon');
+      display.textContent = formatTime(Math.max(0, state.secondsLeft));
+
+      badge.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold text-sm tabular-nums transition-colors border ';
+      icon.className = 'w-4 h-4 ';
+
+      if (state.secondsLeft < 300) {
+        badge.className += 'bg-rose-50 border-rose-300 text-rose-700 animate-pulse';
+        icon.className += 'text-rose-600';
+      } else if (state.secondsLeft < 600) {
+        badge.className += 'bg-amber-50 border-amber-300 text-amber-800';
+        icon.className += 'text-amber-600';
+      } else {
+        badge.className += 'bg-baby-100 border-baby-200 text-baby-900';
+        icon.className += 'text-baby-700';
+      }
+    }
+
+    // Render Active Question
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      const total = state.questions.length;
+      const answeredCount = Object.keys(state.answers).length;
+
+      document.getElementById('q-number-badge').textContent = `Soal ${state.currentIndex + 1} dari ${total}`;
+      document.getElementById('q-index-pill').textContent = `No. ${state.currentIndex + 1}`;
+      document.getElementById('q-category-badge').textContent = q.category;
+      document.getElementById('answered-counter').textContent = `${answeredCount}/${total}`;
+      document.getElementById('progress-bar').style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+
+      // Flag button state
+      const isFlagged = state.flags.has(q.id);
+      const flagBtn = document.getElementById('flag-btn');
+      const flagText = document.getElementById('flag-btn-text');
+      if (isFlagged) {
+        flagBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-400 bg-amber-100 text-amber-800 text-xs font-bold transition';
+        flagText.textContent = 'Ditandai Ragu-ragu';
+      } else {
+        flagBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-600 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-700 text-xs font-bold transition';
+        flagText.textContent = 'Tandai Ragu-ragu';
+      }
+
+      // Passage Card
+      const passageCard = document.getElementById('passage-card');
+      const passage = q.passageKey ? state.pkg.passages[q.passageKey] : null;
+      if (passage) {
+        document.getElementById('passage-title').textContent = passage.title;
+        document.getElementById('passage-content').innerHTML = passage.lines.map(l => `<p>${escapeHtml(l)}</p>`).join('');
+        passageCard.classList.remove('hidden');
+      } else {
+        passageCard.classList.add('hidden');
+      }
+
+      // Question text (100% pure Arabic RTL)
+      document.getElementById('question-text').textContent = q.text;
+
+      // Options (أ, ب, ج, د) in RTL Arabic
+      const selectedKey = state.answers[q.id];
+      const container = document.getElementById('options-container');
+      container.innerHTML = '';
+
+      q.displayOptions.forEach((opt, idx) => {
+        const displayLetter = LETTERS[idx];
+        const isSelected = selectedKey === opt.key;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dir = 'rtl';
+        btn.className = `w-full flex items-center gap-3.5 px-4 sm:px-5 py-3.5 rounded-2xl border-2 text-right transition ${
+          isSelected
+            ? 'border-baby-600 bg-baby-50 shadow-sm shadow-baby-200'
+            : 'border-slate-200 bg-white hover:border-baby-300 hover:bg-baby-50/40'
+        }`;
+        btn.innerHTML = `
+          <span class="w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0 transition ${
+            isSelected ? 'bg-baby-600 text-white' : 'bg-baby-100 text-baby-800'
+          }">${displayLetter}</span>
+          <span class="arabic-opt text-lg sm:text-xl font-semibold text-slate-900 flex-1">${escapeHtml(opt.text)}</span>
+        `;
+        btn.addEventListener('click', () => {
+          state.answers[q.id] = opt.key;
+          renderQuestion();
+        });
+        container.appendChild(btn);
+      });
+
+      document.getElementById('prev-btn').disabled = state.currentIndex === 0;
+      document.getElementById('next-btn').disabled = state.currentIndex === total - 1;
+    }
+
+    // Navigator Grid
+    function renderNavigatorGrid() {
+      const grid = document.getElementById('nav-grid');
+      grid.innerHTML = '';
+      state.questions.forEach((q, idx) => {
+        const isCurrent = idx === state.currentIndex;
+        const isAnswered = state.answers[q.id] !== undefined;
+        const isFlagged = state.flags.has(q.id);
+
+        let cls = 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+        if (isFlagged) cls = 'bg-amber-400 text-amber-950 border-amber-500 font-extrabold';
+        else if (isAnswered) cls = 'bg-baby-600 text-white border-baby-700 font-bold';
+        if (isCurrent) cls += ' ring-2 ring-offset-2 ring-baby-600';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `h-11 rounded-xl border text-sm transition flex items-center justify-center ${cls}`;
+        btn.textContent = idx + 1;
+        btn.addEventListener('click', () => {
+          state.currentIndex = idx;
+          renderQuestion();
+          document.getElementById('nav-drawer').classList.add('hidden');
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    // Submit Confirmation Modal
+    function openSubmitModal() {
+      const total = state.questions.length;
+      const answered = Object.keys(state.answers).length;
+      const unanswered = total - answered;
+      const flagged = state.flags.size;
+
+      let msg = `Anda telah menjawab <strong>${answered} dari ${total}</strong> soal.`;
+      if (unanswered > 0) msg += `<br/><span class="text-rose-600 font-semibold">Masih ada ${unanswered} soal yang belum dijawab.</span>`;
+      if (flagged > 0) msg += `<br/><span class="text-amber-600 font-semibold">${flagged} soal masih ditandai ragu-ragu.</span>`;
+      msg += '<br/>Yakin ingin mengakhiri kuis dan melihat hasil akhir?';
+
+      document.getElementById('submit-modal-summary').innerHTML = msg;
+      document.getElementById('submit-modal').classList.remove('hidden');
+    }
+
+    // Finish Quiz & Display Results
+    function finishQuiz() {
+      if (state.isFinished) return;
+      state.isFinished = true;
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      document.getElementById('submit-modal').classList.add('hidden');
+      document.getElementById('nav-drawer').classList.add('hidden');
+
+      const timeUsedStr = formatTime(Math.max(1, TOTAL_TIME_SECONDS - state.secondsLeft));
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unansweredCount = 0;
+      const categoryStats = {};
+
+      const results = state.pkg.questions.map(q => {
+        const userKey = state.answers[q.id] || null;
+        const isCorrect = userKey === q.correct;
+        if (!userKey) unansweredCount++;
+        else if (isCorrect) correctCount++;
+        else wrongCount++;
+
+        if (!categoryStats[q.category]) categoryStats[q.category] = { total: 0, correct: 0 };
+        categoryStats[q.category].total++;
+        if (isCorrect) categoryStats[q.category].correct++;
+
+        const userOpt = q.options.find(o => o.key === userKey);
+        const correctOpt = q.options.find(o => o.key === q.correct);
+        return {
+          number: q.id,
+          category: q.category,
+          text: q.text,
+          userKey: userKey || '-',
+          userText: userOpt ? userOpt.text : 'Tidak Dijawab',
+          correctKey: q.correct,
+          correctText: correctOpt ? correctOpt.text : '',
+          rationale: q.rationale || '',
+          status: !userKey ? 'Kosong' : (isCorrect ? 'Benar' : 'Salah')
+        };
+      });
+
+      const score = correctCount * 4;
+      const passed = score >= KKM;
+      const statusLabel = passed ? 'Lulus / Tuntas' : 'Belum Tuntas';
+
+      state.lastReport = {
+        pkgName: state.pkg.name,
+        studentName: state.studentName,
+        studentClass: state.studentClass,
+        examDate: state.examDate,
+        timeUsedStr,
+        score,
+        passed,
+        statusLabel,
+        correctCount,
+        wrongCount,
+        unansweredCount,
+        categoryStats,
+        results
+      };
+
+      document.getElementById('res-package-title').textContent = `${state.pkg.name} • 25 Soal (HOTS)`;
+      document.getElementById('res-score').textContent = score;
+      const badge = document.getElementById('res-status-badge');
+      badge.textContent = `${statusLabel} (KKM ${KKM})`;
+      badge.className = passed
+        ? 'inline-block mt-2 px-3 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800'
+        : 'inline-block mt-2 px-3 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
+
+      document.getElementById('res-name').textContent = state.studentName;
+      document.getElementById('res-class').textContent = state.studentClass;
+      document.getElementById('res-time').textContent = timeUsedStr;
+      document.getElementById('res-date').textContent = state.examDate;
+      document.getElementById('res-correct').textContent = correctCount;
+      document.getElementById('res-wrong').textContent = wrongCount;
+      document.getElementById('res-unanswered').textContent = unansweredCount;
+
+      // Category breakdown bars
+      document.getElementById('category-breakdown').innerHTML = Object.entries(categoryStats).map(([cat, st]) => {
+        const pct = Math.round((st.correct / st.total) * 100);
+        const barColor = pct >= 80 ? 'bg-emerald-500' : pct >= 50 ? 'bg-baby-500' : 'bg-rose-500';
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-semibold text-slate-800">${escapeHtml(cat)}</span>
+              <span class="font-bold text-slate-600">${st.correct}/${st.total} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="${barColor} h-full rounded-full transition-all" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Full review list
+      document.getElementById('review-container').innerHTML = results.map(r => {
+        const isOk = r.status === 'Benar';
+        const isWrong = r.status === 'Salah';
+        const borderCls = isOk ? 'border-emerald-200' : isWrong ? 'border-rose-200' : 'border-slate-200';
+        const pillCls = isOk
+          ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+          : isWrong
+          ? 'bg-rose-100 text-rose-800 border-rose-200'
+          : 'bg-slate-100 text-slate-700 border-slate-200';
+
+        return `
+          <div class="bg-white rounded-2xl border ${borderCls} p-4 sm:p-5 shadow-sm space-y-3 print-card">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-baby-100 text-baby-800 text-xs font-extrabold">No. ${r.number}</span>
+                <span class="text-xs font-semibold text-slate-500">${escapeHtml(r.category)}</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${pillCls}">${r.status}</span>
+            </div>
+            <p class="arabic-q text-lg sm:text-xl font-bold text-slate-900" dir="rtl">${escapeHtml(r.text)}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                <span class="text-slate-500 font-semibold shrink-0">Jawaban Anda (${r.userKey}):</span>
+                <span class="arabic-opt text-base font-bold ${isOk ? 'text-emerald-700' : 'text-rose-700'}" dir="rtl">${escapeHtml(r.userText)}</span>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2">
+                <span class="text-emerald-700 font-semibold shrink-0">Kunci Benar (${r.correctKey}):</span>
+                <span class="arabic-opt text-base font-bold text-emerald-800" dir="rtl">${escapeHtml(r.correctText)}</span>
+              </div>
+            </div>
+            ${r.rationale ? `<div class="text-xs sm:text-sm text-slate-700 bg-baby-50 border border-baby-100 rounded-xl p-3 leading-relaxed"><strong class="text-baby-800">Pembahasan:</strong> ${escapeHtml(r.rationale)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('quiz-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Export 1: CSV / Excel (UTF-8 BOM so Arabic displays correctly in Excel)
+    function downloadCSV() {
+      const d = state.lastReport;
+      if (!d) return;
+      const cell = v => `"${String(v).replace(/"/g, '""')}"`;
+      const rows = [
+        ['ARABIC OLYMPIAD ARENA', d.pkgName],
+        ['Nama Lengkap', d.studentName],
+        ['Kelas / Sekolah', d.studentClass],
+        ['Tanggal Ujian', d.examDate],
+        ['Waktu Pengerjaan', d.timeUsedStr],
+        ['Skor Akhir', `${d.score} / 100`],
+        ['Status KKM 80', d.statusLabel],
+        ['Benar', d.correctCount],
+        ['Salah', d.wrongCount],
+        ['Kosong', d.unansweredCount],
+        [],
+        ['No', 'Kategori', 'Status', 'Soal', 'Jawaban Anda (Opsi)', 'Jawaban Anda (Teks)', 'Kunci Benar (Opsi)', 'Kunci Benar (Teks)', 'Pembahasan']
+      ];
+      d.results.forEach(r => {
+        rows.push([r.number, r.category, r.status, r.text, r.userKey, r.userText, r.correctKey, r.correctText, r.rationale]);
+      });
+
+      const csv = '\uFEFF' + rows.map(r => r.map(cell).join(',')).join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Laporan_${sanitizeFile(d.pkgName)}_${sanitizeFile(d.studentName)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Export 2: Standalone Printable HTML Report
+    function downloadHTMLReport() {
+      const d = state.lastReport;
+      if (!d) return;
+      const catRows = Object.entries(d.categoryStats).map(([cat, st]) => {
+        const pct = Math.round((st.correct / st.total) * 100);
+        return `<tr><td>${escapeHtml(cat)}</td><td style="text-align:center">${st.correct} / ${st.total}</td><td style="text-align:center"><strong>${pct}%</strong></td></tr>`;
+      }).join('');
+
+      const items = d.results.map(r => `
+        <div class="item">
+          <div class="head-row">
+            <strong>No. ${r.number} &bull; ${escapeHtml(r.category)}</strong>
+            <span class="pill ${r.status === 'Benar' ? 'ok' : r.status === 'Salah' ? 'bad' : 'empty'}">${r.status}</span>
+          </div>
+          <div class="q" dir="rtl">${escapeHtml(r.text)}</div>
+          <div class="ans">Jawaban Anda (${r.userKey}): <span class="ar" dir="rtl">${escapeHtml(r.userText)}</span> &nbsp;|&nbsp; Kunci Benar (${r.correctKey}): <span class="ar" dir="rtl">${escapeHtml(r.correctText)}</span></div>
+          ${r.rationale ? `<div style="font-size:12px;background:#f0f9ff;border:1px solid #bae6fd;padding:7px 10px;border-radius:8px;margin-top:6px;"><strong>Pembahasan:</strong> ${escapeHtml(r.rationale)}</div>` : ''}
+        </div>
+      `).join('');
+
+      const htmlDoc = `<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<title>Laporan Hasil - ${escapeHtml(d.studentName)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f0f9ff; color: #0f172a; margin: 0; padding: 24px; line-height: 1.5; }
+  .wrap { max-width: 820px; margin: 0 auto; background: #fff; border: 1px solid #bae6fd; border-radius: 16px; overflow: hidden; }
+  .banner { background: linear-gradient(to right, #0369a1, #0284c7); color: #fff; padding: 24px; display: flex; justify-content: space-between; align-items: center; }
+  .score { font-size: 40px; font-weight: 800; line-height: 1; }
+  .body { padding: 24px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 13px; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+  th { background: #e0f2fe; color: #0c4a6e; }
+  .item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; page-break-inside: avoid; }
+  .head-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; }
+  .pill { padding: 2px 10px; border-radius: 999px; font-weight: 700; font-size: 11px; }
+  .ok { background: #d1fae5; color: #065f46; }
+  .bad { background: #ffe4e6; color: #9f1239; }
+  .empty { background: #f1f5f9; color: #334155; }
+  .q { font-family: 'Amiri', serif; font-weight: 700; font-size: 20px; line-height: 2; margin: 4px 0; text-align: right; }
+  .ans { font-size: 13px; color: #334155; }
+  .ar { font-family: 'Amiri', serif; font-size: 18px; }
+  @media print { body { background: #fff; padding: 0; } .wrap { border: none; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="banner">
+      <div>
+        <h1 style="margin:0;font-size:22px;">ARABIC OLYMPIAD ARENA</h1>
+        <p style="margin:4px 0 0;font-size:13px;">${escapeHtml(d.pkgName)} &bull; ${escapeHtml(d.examDate)}</p>
+      </div>
+      <div style="text-align:center;">
+        <div class="score">${d.score}</div>
+        <div style="font-size:12px;font-weight:700;">${escapeHtml(d.statusLabel)} (KKM ${KKM})</div>
+      </div>
+    </div>
+    <div class="body">
+      <table>
+        <tr><th>Nama Lengkap</th><td>${escapeHtml(d.studentName)}</td><th>Kelas / Sekolah</th><td>${escapeHtml(d.studentClass)}</td></tr>
+        <tr><th>Waktu Pengerjaan</th><td>${escapeHtml(d.timeUsedStr)}</td><th>Benar / Salah / Kosong</th><td>${d.correctCount} / ${d.wrongCount} / ${d.unansweredCount}</td></tr>
+      </table>
+      <h2 style="font-size:15px;margin:0 0 8px;">Analisis Penguasaan per Kategori</h2>
+      <table>
+        <thead><tr><th>Kategori</th><th style="text-align:center">Benar / Total</th><th style="text-align:center">Persentase</th></tr></thead>
+        <tbody>${catRows}</tbody>
+      </table>
+      <h2 style="font-size:15px;margin:16px 0 10px;">Daftar Pembahasan &amp; Jawaban Lengkap</h2>
+      ${items}
+    </div>
+  </div>
+</body>
+</html>`;
+
+      const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Laporan_${sanitizeFile(d.pkgName)}_${sanitizeFile(d.studentName)}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Event Listeners
+    document.getElementById('start-form').addEventListener('submit', startQuiz);
+
+    document.getElementById('prev-btn').addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById('flag-btn').addEventListener('click', () => {
+      const q = state.questions[state.currentIndex];
+      if (state.flags.has(q.id)) state.flags.delete(q.id);
+      else state.flags.add(q.id);
+      renderQuestion();
+    });
+
+    document.getElementById('toggle-nav-btn').addEventListener('click', () => {
+      renderNavigatorGrid();
+      document.getElementById('nav-drawer').classList.remove('hidden');
+    });
+
+    document.getElementById('close-nav-btn').addEventListener('click', () => {
+      document.getElementById('nav-drawer').classList.add('hidden');
+    });
+
+    document.getElementById('header-submit-btn').addEventListener('click', openSubmitModal);
+    document.getElementById('submit-open-btn').addEventListener('click', openSubmitModal);
+    document.getElementById('cancel-submit-btn').addEventListener('click', () => {
+      document.getElementById('submit-modal').classList.add('hidden');
+    });
+    document.getElementById('confirm-submit-btn').addEventListener('click', finishQuiz);
+
+    document.getElementById('btn-download-csv').addEventListener('click', downloadCSV);
+    document.getElementById('btn-download-html').addEventListener('click', downloadHTMLReport);
+    document.getElementById('btn-print-pdf').addEventListener('click', () => window.print());
+    document.getElementById('btn-restart').addEventListener('click', () => {
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('start-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Keyboard Shortcuts: A/B/C/D or 1/2/3/4, ArrowLeft/ArrowRight
+    document.addEventListener('keydown', e => {
+      const quizVisible = !document.getElementById('quiz-screen').classList.contains('hidden');
+      const modalOpen = !document.getElementById('submit-modal').classList.contains('hidden') ||
+                        !document.getElementById('nav-drawer').classList.contains('hidden');
+      if (!quizVisible || modalOpen || state.isFinished) return;
+
+      const key = e.key.toUpperCase();
+      const mapIdx = { A: 0, B: 1, C: 2, D: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+      if (mapIdx[key] !== undefined) {
+        const q = state.questions[state.currentIndex];
+        const opt = q.displayOptions[mapIdx[key]];
+        if (opt) {
+          state.answers[q.id] = opt.key;
+          renderQuestion();
+        }
+      } else if (e.key === 'ArrowRight') {
+        if (state.currentIndex < state.questions.length - 1) {
+          state.currentIndex++;
+          renderQuestion();
+        }
+      } else if (e.key === 'ArrowLeft') {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          renderQuestion();
+        }
+      }
+    });
+
+    // Initialize Home Screen Package Cards
+    renderPackageCards();
+  </script>
+</body>
+</html>
